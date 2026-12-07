@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Aula 2: Esguicha, Escova e Lava! — Super Aulão Kids</title>
+  <title>Aula 2: Esguicha, Escova e Lava! — Casa Bilíngue Kids</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,6 +21,7 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 84px;
     }
 
     body {
@@ -32,8 +33,17 @@
       min-height: 100vh;
     }
 
-    h1, h2, h3, .font-display {
+    h1, h2, h3, h4, .font-display {
       font-family: var(--font-display);
+    }
+
+    /* === BARRA DE NAVEGAÇÃO SUPERIOR === */
+    .top-nav-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .top-nav-scroll {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
 
     /* === TRAVA REAL DE TELA MOBILE (iOS / iPad / Android) === */
@@ -45,6 +55,30 @@
       overflow: hidden !important;
       overscroll-behavior: none !important;
       touch-action: none !important;
+    }
+
+    /* === SELETOR INTERATIVO DE VARIAÇÕES DE FALA (FLECHINHA ▾) === */
+    .variant-chevron {
+      display: inline-block;
+      transition: transform 0.2s ease;
+    }
+    .variant-btn[aria-expanded="true"] .variant-chevron {
+      transform: rotate(180deg);
+    }
+    .variant-drawer {
+      animation: slideDown 0.18s ease-out;
+    }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bubbleHighlight {
+      0% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(6, 182, 212, 0.2); }
+      100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); }
+    }
+    .bubble-updated {
+      animation: bubbleHighlight 0.45s ease;
     }
 
     /* === LOUSA MÁGICA (3 CAMADAS) === */
@@ -314,6 +348,7 @@
       }
 
       .no-print,
+      #top-course-nav,
       #floating-actions,
       #floating-dock,
       #lock-banner,
@@ -321,7 +356,8 @@
       .board-toolbar-controls,
       .tile-delete-btn,
       .game-interactive-box,
-      .audio-controls-panel {
+      .audio-controls-panel,
+      .variant-selector-wrap {
         display: none !important;
       }
 
@@ -375,6 +411,42 @@
 </head>
 <body class="pb-28">
 
+  <!-- ===================================================================== -->
+  <!-- MENU SUPERIOR FIXO DO CURSO (BOTÃO MENU + ATALHOS DAS SESSÕES)        -->
+  <!-- ===================================================================== -->
+  <nav id="top-course-nav" class="no-print sticky top-0 z-[9980] bg-white/95 backdrop-blur-md border-b-2 border-cyan-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+      <!-- Botão Principal MENU -> Casa Bilíngue Kids -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="https://espaco-liberdade.github.io/CasaBilingueKids/"
+           class="inline-flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-600 hover:to-teal-600 text-white font-display font-bold text-sm sm:text-base px-4 py-2 rounded-full shadow-md active:scale-95 transition"
+           title="Voltar ao Menu Principal do Curso Casa Bilíngue Kids">
+          <span>🏠</span>
+          <span>Menu</span>
+        </a>
+        <div class="hidden md:flex flex-col leading-tight">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-600">Casa Bilíngue Kids</span>
+          <span class="text-xs font-bold text-slate-700">Aula 2: Esguicha, Escova e Lava!</span>
+        </div>
+      </div>
+
+      <!-- Atalhos rápidos das 5 sessões (scroll horizontal suave no mobile) -->
+      <div class="top-nav-scroll flex items-center gap-1.5 overflow-x-auto py-0.5">
+        <a href="#sessao-1" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold bg-cyan-50 hover:bg-cyan-100 text-cyan-800 border border-cyan-200 transition">🛁 Banheiro</a>
+        <a href="#sessao-2" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 transition">📖 Frases</a>
+        <a href="#sessao-3" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 transition">💬 Diálogos & TH</a>
+        <a href="#sessao-4" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition">👾 Batalha Cárie</a>
+        <a href="#sessao-5" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold bg-pink-50 hover:bg-pink-100 text-pink-800 border border-pink-200 transition">📚 História</a>
+      </div>
+
+      <!-- Mini contador de estrelas na barra superior -->
+      <div class="hidden sm:flex items-center gap-1.5 bg-cyan-50 border border-cyan-200 px-3 py-1.5 rounded-full shrink-0" title="Estrelas conquistadas">
+        <span class="text-base">⭐</span>
+        <span id="nav-star-count" class="text-sm font-extrabold text-cyan-800">0</span>
+      </div>
+    </div>
+  </nav>
+
   <!-- BANNER FIXO DE TELA TRAVADA (MOBILE / TABLET) -->
   <div id="lock-banner" class="hidden fixed top-0 left-0 right-0 z-[10000] bg-gradient-to-r from-cyan-600 via-sky-600 to-teal-500 text-white px-4 py-3 shadow-xl flex flex-wrap items-center justify-between gap-2">
     <div class="flex items-center gap-2 font-bold text-sm sm:text-base">
@@ -402,25 +474,7 @@
   </div>
 
   <!-- CONTEÚDO PRINCIPAL -->
-  <div class="main-container max-w-5xl mx-auto px-3 sm:px-6 pt-4 space-y-8">
-
-    <!-- BARRA DE NAVEGAÇÃO SUPERIOR COM BOTÃO MENU -->
-    <nav class="no-print bg-white/95 backdrop-blur rounded-2xl shadow-sm border-2 border-cyan-200 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <a href="https://espaco-liberdade.github.io/CasaBilingueKids/"
-           class="inline-flex items-center gap-1.5 bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-600 hover:to-teal-600 text-white font-extrabold text-xs sm:text-sm px-4 py-2 rounded-xl shadow-sm active:scale-95 transition">
-          🏠 Menu
-        </a>
-        <span class="text-xs font-extrabold text-cyan-700 hidden sm:inline">Casa Bilíngue Kids • Aula 2</span>
-      </div>
-      <div class="flex flex-wrap items-center gap-1.5 text-xs font-extrabold">
-        <a href="#sessao-1" class="px-2.5 py-1.5 rounded-lg bg-cyan-50 hover:bg-cyan-100 text-cyan-800 transition">1. Banheiro</a>
-        <a href="#sessao-2" class="px-2.5 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 transition">2. Frases</a>
-        <a href="#sessao-3" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 transition">3. Diálogos & TH</a>
-        <a href="#sessao-4" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 transition">4. Batalha Cárie</a>
-        <a href="#sessao-5" class="px-2.5 py-1.5 rounded-lg bg-pink-50 hover:bg-pink-100 text-pink-800 transition">5. História</a>
-      </div>
-    </nav>
+  <div class="main-container max-w-5xl mx-auto px-3 sm:px-6 pt-5 space-y-8">
 
     <!-- HERO + BARRA DO ALUNO E ÁUDIO -->
     <header class="bg-white rounded-3xl shadow-lg border-4 border-cyan-300 overflow-hidden">
@@ -429,7 +483,7 @@
           <div class="flex items-center gap-4 text-center sm:text-left">
             <!-- Mascote Super Dentinho SVG -->
             <div class="w-20 h-20 shrink-0 bg-white/25 rounded-full p-2 flex items-center justify-center shadow-inner cursor-pointer active:scale-95 transition"
-                 onclick="playSfx('sparkle'); speakQueue([{text:'Olá! Eu sou o Super Dentinho! Vamos deixar tudo limpinho e falar muito inglês hoje!', lang:'pt-BR'}, {text:'Squirt, brush, and wash!', lang:'en-US'}])"
+                 onclick="playSfx('sparkle'); speakQueue([{text:'Olá! Eu sou o Super Dentinho! Vamos deixar tudo limpinho e falar muito inglês com várias respostas divertidas hoje!', lang:'pt-BR'}, {text:'Squirt, brush, and wash!', lang:'en-US'}])"
                  title="Toque no Super Dentinho!">
               <svg viewBox="0 0 100 100" class="w-full h-full">
                 <circle cx="18" cy="22" r="7" fill="#E0F2FE" opacity="0.85"/>
@@ -445,13 +499,13 @@
             </div>
             <div>
               <span class="inline-block bg-white/25 backdrop-blur px-3 py-0.5 rounded-full text-xs sm:text-sm font-bold tracking-wide uppercase mb-1">
-                Super Aulão Kids Bilíngue • Toque no Dentinho!
+                Casa Bilíngue Kids • Super Aulão Interativo • Toque no Dentinho!
               </span>
               <h1 class="text-2xl sm:text-4xl font-bold leading-tight drop-shadow-sm">
                 🦷 Aula 2: Esguicha, Escova e Lava! 🧼
               </h1>
               <p class="text-cyan-50 font-semibold text-sm sm:text-base mt-1">
-                Lesson 2: Squirt, Brush, and Wash! — A Aventura da Espuma e da Água
+                Lesson 2: Squirt, Brush, and Wash! — Conversas Reais, Múltiplas Respostas e Aventura da Espuma
               </p>
             </div>
           </div>
@@ -522,22 +576,20 @@
             <div class="flex items-start gap-3">
               <span class="text-4xl shrink-0">🫧</span>
               <p class="text-sm sm:text-base font-semibold text-cyan-950 m-0">
-                Depois de acordar, é hora de ficar limpinho e cheiroso! ✨ Vamos para o banheiro deixar nosso rosto brilhando e nossos dentes fortes para dar um sorrisão! Preparado para a aventura da espuma e da água?
+                Depois de acordar, é hora de ficar limpinho e cheiroso! ✨ Hoje no banheiro a conversa bilíngue é de verdade: cada pergunta tem <strong>3 jeitos diferentes de falar</strong> e a criança escolhe a <strong>resposta real do momento</strong>!
               </p>
             </div>
-            <button type="button" onclick="playSfx('splash'); speakQueue([{text:'Bem-vindo à Aula 2: Esguicha, Escova e Lava! Depois de acordar, é hora de ficar limpinho e cheiroso! Vamos aprender o banheiro em inglês e derrotar os monstrinhos da cárie!', lang:'pt-BR'}, {text:'Lesson two: Squirt, brush, and wash! Let\'s go!', lang:'en-US'}])"
+            <button type="button" onclick="playSfx('splash'); speakQueue([{text:'Bem-vindo à Aula 2: Esguicha, Escova e Lava! Depois de acordar, é hora de ficar limpinho e cheiroso! Use as flechinhas nos balões para escolher diferentes perguntas e respostas!', lang:'pt-BR'}, {text:'Lesson two: Squirt, brush, and wash! Let\'s go!', lang:'en-US'}])"
               class="no-print bg-cyan-600 hover:bg-cyan-700 text-white font-extrabold text-xs px-3.5 py-1.5 rounded-full shadow-sm active:scale-95 transition">
               🔊 Ouvir Boas-Vindas (PT + EN)
             </button>
           </div>
 
           <div class="bg-teal-50 border-l-4 border-teal-500 rounded-2xl p-4">
-            <h4 class="text-sm font-extrabold text-teal-800 uppercase mb-1.5">💡 Para os Adultos: Objetivos da Aula</h4>
+            <h4 class="text-sm font-extrabold text-teal-800 uppercase mb-1.5">💡 Para os Adultos: Como Usar as Flechinhas (▾)</h4>
             <ul class="text-xs sm:text-sm text-slate-700 space-y-1 list-disc pl-4 m-0">
-              <li>Vocabulário do banheiro: <strong>toothbrush, toothpaste, soap, towel, mirror, sink</strong>.</li>
-              <li>Frases de ação (imperativas): <strong>Brush your teeth!</strong> e <strong>Wash your face!</strong></li>
-              <li>Perguntas e verbos: <strong>Did you brush your teeth?</strong> (<em>brush, wash, rinse, dry, put away</em>).</li>
-              <li>Pronúncia mágica do som <strong>"TH" /θ/</strong> em <strong>toothbrush</strong> e <strong>toothpaste</strong>.</li>
+              <li>Em cada balão de conversa, toque no botão com a flechinha <strong>(▾)</strong> logo abaixo para abrir <strong>3 jeitos de perguntar</strong> e <strong>4 a 6 respostas reais</strong> para a criança (sabor da pasta, temperatura da água, xixi/cocô, bolhas, cabelo e mais!).</li>
+              <li>Ao escolher uma fala, o áudio já toca na hora e os botões <strong>🎭 Ouvir Par</strong> e <strong>🎬 Ouvir Diálogo Inteiro</strong> se adaptam automaticamente!</li>
             </ul>
           </div>
         </div>
@@ -639,30 +691,33 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SESSÃO 2: 20 FRASES DE AÇÃO + SEQUÊNCIA DA ROTINA + QUIZ + LOUSA 2    -->
+    <!-- SESSÃO 2: 20 SITUAÇÕES FLEXÍVEIS NO BANHEIRO + 2 GINCANAS + LOUSA 2   -->
     <!-- ===================================================================== -->
     <section id="sessao-2" class="bg-white rounded-3xl shadow-md border-2 border-teal-200 p-4 sm:p-6 space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-teal-100 pb-3">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-teal-700 bg-teal-100 px-3 py-1 rounded-full">Sessão 2 de 5</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-teal-700 mt-1.5">📖 Nossas 20 Frases de Ação no Banheiro</h2>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-teal-700 bg-teal-100 px-3 py-1 rounded-full">Sessão 2 de 5 — Conversa Flexível</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-teal-700 mt-1.5">📖 Nossas 20 Conversas no Banheiro (Pai/Mãe & Pequeno)</h2>
         </div>
         <div class="no-print flex flex-wrap gap-2">
-          <button type="button" onclick="playSfx('splash'); speakQueue([{text:'Sessão 2! Hora das frases de ação! O papai ou a mamãe fala o balão azul e a criança responde no balão verde! Depois vamos colocar a escovação na ordem certa!', lang:'pt-BR'}, {text:'Brush your teeth! I will brush my teeth!', lang:'en-US'}])"
+          <button type="button" onclick="playSfx('splash'); speakQueue([{text:'Sessão 2! Hora das frases de ação no banheiro! Toque na flechinha embaixo de cada balão para escolher jeitos diferentes de perguntar e responder!', lang:'pt-BR'}, {text:'How is the water? It is warm and nice!', lang:'en-US'}])"
             class="bg-teal-500 hover:bg-teal-600 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl shadow-sm active:scale-95 transition">
             🔊 Ouvir Explicação
           </button>
           <button type="button" onclick="toggleAllPhraseGroups()" id="toggle-phrases-btn" class="bg-teal-100 hover:bg-teal-200 text-teal-800 font-extrabold text-xs px-3.5 py-2 rounded-xl transition">
-            📂 Abrir Todas as 20 Frases
+            📂 Abrir Todas as 20 Situações
           </button>
         </div>
       </div>
 
-      <p class="text-slate-600 text-sm sm:text-base m-0">
-        Pratiquem juntos! Clique em <strong>🎭 Ouvir Par (EN)</strong> para escutar em inglês, ou em <strong>🇧🇷+🇺🇸 Com Tradução</strong> para a criança entender cada frase!
-      </p>
+      <div class="bg-teal-50/80 border border-teal-200 rounded-2xl p-3.5 flex items-start gap-3">
+        <span class="text-2xl shrink-0">🎯</span>
+        <p class="text-slate-700 text-sm m-0">
+          Cada situação tem <strong>3 modos diferentes de o adulto perguntar</strong> e <strong>4 a 6 respostas reais para a criança escolher</strong> (como está a água: quente, fria, morninha, refrescante; sabor da pasta: menta, morango, chiclete; xixi/cocô e muito mais!). Toque na <strong>flechinha (▾) embaixo de cada balão</strong> e escute a conversa montada!
+        </p>
+      </div>
 
-      <!-- 20 Pares de Frases em 4 Blocos -->
+      <!-- 20 Situações Únicas em 4 Blocos com Seletores de Flechinha (▾) -->
       <div id="phrases-container" class="space-y-4"></div>
 
       <!-- GINCANA 2A: ORDENE A ROTINA DA ESCOVAÇÃO! -->
@@ -695,19 +750,19 @@
         <div id="routine-feedback" class="text-sm font-extrabold text-teal-800 text-center min-h-[22px]"></div>
       </div>
 
-      <!-- GINCANA 2B: DESAFIO PAI & FILHO (QUAL É A MELHOR RESPOSTA?) -->
+      <!-- GINCANA 2B: DESAFIO PAI & FILHO (REVISÃO DO QUE FOI ESTUDADO) -->
       <div class="game-interactive-box bg-gradient-to-br from-amber-50 to-sky-50 border-2 border-amber-300 rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <span class="inline-block bg-amber-500 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">Gincana 2B</span>
+            <span class="inline-block bg-amber-500 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">Gincana 2B — Revisão</span>
             <h3 class="text-xl font-bold text-amber-800 mt-1">💬 Desafio do Banheiro: Como Responder?</h3>
-            <p class="text-xs sm:text-sm text-amber-700 m-0">Ouça a frase do Papai/Mamãe e escolha a melhor resposta da criança!</p>
+            <p class="text-xs sm:text-sm text-amber-700 m-0">Ouça a frase do Papai/Mamãe e escolha a resposta da criança que combina!</p>
           </div>
           <div class="flex items-center gap-2">
             <button type="button" onclick="speakPhraseQuizBilingual()" class="bg-white hover:bg-amber-100 text-amber-800 border border-amber-300 font-extrabold text-xs px-3 py-1.5 rounded-xl">
               🔊 Ouvir PT + EN
             </button>
-            <span id="phrase-quiz-counter" class="bg-white text-amber-700 font-extrabold text-xs px-3 py-1.5 rounded-full border border-amber-200">Desafio 1/6</span>
+            <span id="phrase-quiz-counter" class="bg-white text-amber-700 font-extrabold text-xs px-3 py-1.5 rounded-full border border-amber-200">Desafio 1/8</span>
           </div>
         </div>
 
@@ -737,172 +792,47 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SESSÃO 3: CONVERSA NO BANHEIRO + TEATRO + LABORATÓRIO DO SOM "TH"     -->
+    <!-- SESSÃO 3: 4 DIÁLOGOS INÉDITOS + TEATRO + LABORATÓRIO DO SOM "TH"      -->
     <!-- ===================================================================== -->
     <section id="sessao-3" class="bg-white rounded-3xl shadow-md border-2 border-indigo-200 p-4 sm:p-6 space-y-6">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-indigo-100 pb-3">
         <div>
-          <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-3 py-1 rounded-full">Sessão 3 de 5</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-indigo-700 mt-1.5">💬 Conversa no Banheiro & Segredo do Som "TH"</h2>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 bg-indigo-100 px-3 py-1 rounded-full">Sessão 3 de 5 — Conversas Inéditas</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-indigo-700 mt-1.5">💬 Diálogos Criativos no Banheiro & Som do "TH"</h2>
         </div>
-        <button type="button" onclick="playSfx('pop'); speakQueue([{text:'Sessão 3! Vamos ouvir três conversinhas divertidas no banheiro, montar nosso próprio teatro em família e descobrir o truque secreto da língua entre os dentes para falar o som do T H!', lang:'pt-BR'}, {text:'Toothbrush! Toothpaste! Mouth!', lang:'en-US'}])"
+        <button type="button" onclick="playSfx('pop'); speakQueue([{text:'Sessão 3! Quatro diálogos totalmente inéditos para brincar no banheiro sem repetir as frases anteriores! Use a flechinha em cada fala para criar novas histórias!', lang:'pt-BR'}, {text:'Toothbrush! Toothpaste! Mouth! Bubbles!', lang:'en-US'}])"
           class="no-print bg-indigo-500 hover:bg-indigo-600 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl shadow-sm active:scale-95 transition">
           🔊 Ouvir Explicação da Sessão
         </button>
       </div>
 
-      <!-- 3 Diálogos Originais Turbinados -->
-      <div class="grid gap-4">
-        <!-- Diálogo 1 -->
-        <div class="dialogue-card bg-sky-50/70 border-2 border-sky-200 rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between flex-wrap gap-2">
-            <h3 class="text-lg font-bold text-sky-800 m-0">🦸 Diálogo 1: A Missão Escova de Dentes</h3>
-            <div class="no-print flex flex-wrap gap-1.5">
-              <button type="button" onclick="playDialogueSequence(['Okay, superhero! After breakfast, it\'s time for a mission!', 'A mission? What mission?', 'Go brush your teeth!'])" class="bg-sky-500 hover:bg-sky-600 text-white text-xs font-extrabold px-3 py-1.5 rounded-full">
-                🎬 Ouvir em Inglês
-              </button>
-              <button type="button" onclick="speakQueue([{text:'Diálogo 1: A Missão Escova de Dentes! Papai diz: Ok, super-herói! Depois do café, é hora de uma missão!', lang:'pt-BR'}, {text:'Okay, superhero! After breakfast, it\'s time for a mission!', lang:'en-US'}, {text:'A criança pergunta: Uma missão? Que missão?', lang:'pt-BR'}, {text:'A mission? What mission?', lang:'en-US'}, {text:'Papai responde: Vá escovar seus dentes!', lang:'pt-BR'}, {text:'Go brush your teeth!', lang:'en-US'}])"
-                class="bg-indigo-100 hover:bg-indigo-200 text-indigo-800 text-xs font-extrabold px-3 py-1.5 rounded-full">
-                🇧🇷+🇺🇸 Com Tradução
-              </button>
-            </div>
-          </div>
-          <div class="space-y-2.5">
-            <div class="bg-white rounded-2xl p-3 border-l-4 border-sky-400 shadow-sm">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div><span class="font-extrabold text-sky-700">👨 Papai:</span> <strong class="text-slate-800 ml-1">Okay, superhero! After breakfast, it's time for a mission!</strong></div>
-                <div class="no-print flex gap-1.5">
-                  <button type="button" onclick="speakText('Okay, superhero! After breakfast, it\'s time for a mission!', 'en-US', false)" class="bg-emerald-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">▶️</button>
-                  <button type="button" onclick="speakText('Okay, superhero! After breakfast, it\'s time for a mission!', 'en-US', true)" class="bg-amber-400 text-white text-xs font-bold px-2.5 py-1 rounded-full">🐢</button>
-                </div>
-              </div>
-              <div class="text-xs text-slate-600 mt-1">(Ok, super-herói! Depois do café, é hora de uma missão!) <code class="ml-1 bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded">/oʊˈkeɪ ˈsuːpərˌhɪroʊ ˈæftər ˈbrɛkfəst ɪts taɪm fɔːr ə ˈmɪʃən/</code></div>
-            </div>
-            <div class="bg-white rounded-2xl p-3 border-l-4 border-emerald-400 shadow-sm ml-4 sm:ml-8">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div><span class="font-extrabold text-emerald-700">🧒 Filho(a):</span> <strong class="text-slate-800 ml-1">A mission? What mission?</strong></div>
-                <div class="no-print flex gap-1.5">
-                  <button type="button" onclick="speakText('A mission? What mission?', 'en-US', false)" class="bg-emerald-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">▶️</button>
-                  <button type="button" onclick="speakText('A mission? What mission?', 'en-US', true)" class="bg-amber-400 text-white text-xs font-bold px-2.5 py-1 rounded-full">🐢</button>
-                </div>
-              </div>
-              <div class="text-xs text-slate-600 mt-1">(Uma missão? Que missão?) <code class="ml-1 bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded">/ə ˈmɪʃən wɒt ˈmɪʃən/</code></div>
-            </div>
-            <div class="bg-white rounded-2xl p-3 border-l-4 border-sky-400 shadow-sm">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div><span class="font-extrabold text-sky-700">👨 Papai:</span> <strong class="text-slate-800 ml-1">Go brush your teeth!</strong></div>
-                <div class="no-print flex gap-1.5">
-                  <button type="button" onclick="speakText('Go brush your teeth!', 'en-US', false)" class="bg-emerald-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">▶️</button>
-                  <button type="button" onclick="speakText('Go brush your teeth!', 'en-US', true)" class="bg-amber-400 text-white text-xs font-bold px-2.5 py-1 rounded-full">🐢</button>
-                </div>
-              </div>
-              <div class="text-xs text-slate-600 mt-1">(Vá escovar seus dentes!) <code class="ml-1 bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded">/ɡoʊ brʌʃ jʊər tiːθ/</code></div>
-            </div>
-          </div>
-        </div>
+      <p class="text-slate-600 text-sm sm:text-base m-0">
+        Aqui não repetimos as conversas da Sessão 2! São <strong>4 cenas inéditas e divertidas</strong> (Caça aos Bichinhos de Açúcar, Fábrica de Bolhas e Espuma, Show de Cabelo Maluco no Espelho, e Missão Guardião da Água), todas com <strong>flechinha (▾) embaixo de cada balão</strong> para multiplicar os diálogos!
+      </p>
 
-        <!-- Diálogo 2 -->
-        <div class="dialogue-card bg-rose-50/70 border-2 border-rose-200 rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between flex-wrap gap-2">
-            <h3 class="text-lg font-bold text-rose-800 m-0">👾 Diálogo 2: A Fuga da Pasta de Dente</h3>
-            <div class="no-print flex flex-wrap gap-1.5">
-              <button type="button" onclick="playDialogueSequence(['I don\'t want to!', 'But the sugar bugs will have a party in your mouth! Let\'s get them!'])" class="bg-rose-500 hover:bg-rose-600 text-white text-xs font-extrabold px-3 py-1.5 rounded-full">
-                🎬 Ouvir em Inglês
-              </button>
-              <button type="button" onclick="speakQueue([{text:'Diálogo 2: A fuga da pasta de dente! A criança diz: Eu não quero!', lang:'pt-BR'}, {text:'I don\'t want to!', lang:'en-US'}, {text:'E a mamãe responde: Mas os bichinhos de açúcar vão fazer uma festa na sua boca! Vamos pegar eles!', lang:'pt-BR'}, {text:'But the sugar bugs will have a party in your mouth! Let\'s get them!', lang:'en-US'}])"
-                class="bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-extrabold px-3 py-1.5 rounded-full">
-                🇧🇷+🇺🇸 Com Tradução
-              </button>
-            </div>
-          </div>
-          <div class="space-y-2.5">
-            <div class="bg-white rounded-2xl p-3 border-l-4 border-emerald-400 shadow-sm ml-4 sm:ml-8">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div><span class="font-extrabold text-emerald-700">🧒 Filho(a):</span> <strong class="text-slate-800 ml-1">I don't want to!</strong></div>
-                <div class="no-print flex gap-1.5">
-                  <button type="button" onclick="speakText('I don\'t want to!', 'en-US', false)" class="bg-emerald-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">▶️</button>
-                  <button type="button" onclick="speakText('I don\'t want to!', 'en-US', true)" class="bg-amber-400 text-white text-xs font-bold px-2.5 py-1 rounded-full">🐢</button>
-                </div>
-              </div>
-              <div class="text-xs text-slate-600 mt-1">(Eu não quero!) <code class="ml-1 bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded">/aɪ doʊnt wɒnt tuː/</code></div>
-            </div>
-            <div class="bg-white rounded-2xl p-3 border-l-4 border-pink-400 shadow-sm">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div><span class="font-extrabold text-pink-600">👩 Mamãe:</span> <strong class="text-slate-800 ml-1">But the sugar bugs will have a party in your mouth! Let's get them!</strong></div>
-                <div class="no-print flex gap-1.5">
-                  <button type="button" onclick="speakText('But the sugar bugs will have a party in your mouth! Let\'s get them!', 'en-US', false)" class="bg-emerald-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">▶️</button>
-                  <button type="button" onclick="speakText('But the sugar bugs will have a party in your mouth! Let\'s get them!', 'en-US', true)" class="bg-amber-400 text-white text-xs font-bold px-2.5 py-1 rounded-full">🐢</button>
-                </div>
-              </div>
-              <div class="text-xs text-slate-600 mt-1">(Mas os bichinhos de açúcar vão fazer uma festa na sua boca! Vamos pegar eles!) <code class="ml-1 bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded">/bʌt ðə ˈʃʊɡər bʌɡz wɪl hæv ə ˈpɑːrti ɪn jʊər maʊθ lɛts ɡɛt ðɛm/</code></div>
-            </div>
-          </div>
-        </div>
+      <!-- 4 Diálogos Inéditos com Seletores de Flechinha em Cada Turno (gerados via JS) -->
+      <div id="dialogues-container" class="grid gap-5"></div>
 
-        <!-- Diálogo 3 -->
-        <div class="dialogue-card bg-teal-50/70 border-2 border-teal-200 rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between flex-wrap gap-2">
-            <h3 class="text-lg font-bold text-teal-800 m-0">✨ Diálogo 3: O Rosto Brilhante</h3>
-            <div class="no-print flex flex-wrap gap-1.5">
-              <button type="button" onclick="playDialogueSequence(['Okay, teeth are clean! Now, let\'s wash your face.', 'With soap?', 'Yes! And then dry with the big, fluffy towel!'])" class="bg-teal-500 hover:bg-teal-600 text-white text-xs font-extrabold px-3 py-1.5 rounded-full">
-                🎬 Ouvir em Inglês
-              </button>
-              <button type="button" onclick="speakQueue([{text:'Diálogo 3: O rosto brilhante! Papai diz: Ok, dentes limpos! Agora vamos lavar o rosto.', lang:'pt-BR'}, {text:'Okay, teeth are clean! Now, let\'s wash your face.', lang:'en-US'}, {text:'Criança pergunta: Com sabonete?', lang:'pt-BR'}, {text:'With soap?', lang:'en-US'}, {text:'Papai responde: Sim! E depois secar com a toalha grande e fofinha!', lang:'pt-BR'}, {text:'Yes! And then dry with the big, fluffy towel!', lang:'en-US'}])"
-                class="bg-teal-100 hover:bg-teal-200 text-teal-800 text-xs font-extrabold px-3 py-1.5 rounded-full">
-                🇧🇷+🇺🇸 Com Tradução
-              </button>
-            </div>
-          </div>
-          <div class="space-y-2.5">
-            <div class="bg-white rounded-2xl p-3 border-l-4 border-sky-400 shadow-sm">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div><span class="font-extrabold text-sky-700">👨 Papai:</span> <strong class="text-slate-800 ml-1">Okay, teeth are clean! Now, let's wash your face.</strong></div>
-                <div class="no-print flex gap-1.5">
-                  <button type="button" onclick="speakText('Okay, teeth are clean! Now, let\'s wash your face.', 'en-US', false)" class="bg-emerald-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">▶️</button>
-                  <button type="button" onclick="speakText('Okay, teeth are clean! Now, let\'s wash your face.', 'en-US', true)" class="bg-amber-400 text-white text-xs font-bold px-2.5 py-1 rounded-full">🐢</button>
-                </div>
-              </div>
-              <div class="text-xs text-slate-600 mt-1">(Ok, dentes limpos! Agora, vamos lavar o rosto.) <code class="ml-1 bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded">/oʊˈkeɪ tiːθ ɑːr kliːn naʊ lɛts wɒʃ jʊər feɪs/</code></div>
-            </div>
-            <div class="bg-white rounded-2xl p-3 border-l-4 border-emerald-400 shadow-sm ml-4 sm:ml-8">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div><span class="font-extrabold text-emerald-700">🧒 Filho(a):</span> <strong class="text-slate-800 ml-1">With soap?</strong></div>
-                <div class="no-print flex gap-1.5">
-                  <button type="button" onclick="speakText('With soap?', 'en-US', false)" class="bg-emerald-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">▶️</button>
-                  <button type="button" onclick="speakText('With soap?', 'en-US', true)" class="bg-amber-400 text-white text-xs font-bold px-2.5 py-1 rounded-full">🐢</button>
-                </div>
-              </div>
-              <div class="text-xs text-slate-600 mt-1">(Com sabonete?) <code class="ml-1 bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded">/wɪð soʊp/</code></div>
-            </div>
-            <div class="bg-white rounded-2xl p-3 border-l-4 border-sky-400 shadow-sm">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div><span class="font-extrabold text-sky-700">👨 Papai:</span> <strong class="text-slate-800 ml-1">Yes! And then dry with the big, fluffy towel!</strong></div>
-                <div class="no-print flex gap-1.5">
-                  <button type="button" onclick="speakText('Yes! And then dry with the big, fluffy towel!', 'en-US', false)" class="bg-emerald-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">▶️</button>
-                  <button type="button" onclick="speakText('Yes! And then dry with the big, fluffy towel!', 'en-US', true)" class="bg-amber-400 text-white text-xs font-bold px-2.5 py-1 rounded-full">🐢</button>
-                </div>
-              </div>
-              <div class="text-xs text-slate-600 mt-1">(Sim! E depois secar com a toalha grande e fofinha!) <code class="ml-1 bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded">/jɛs ænd ðɛn draɪ wɪð ðə bɪɡ ˈflʌfi ˈtaʊəl/</code></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- GINCANA 3A: TEATRO INTERATIVO "MONTE SUA MISSÃO NO BANHEIRO!" -->
+      <!-- GINCANA 3A: TEATRO INTERATIVO "MONTE SUA MISSÃO NO BANHEIRO!" (REVISÃO) -->
       <div class="game-interactive-box bg-gradient-to-br from-indigo-50 to-cyan-50 border-2 border-indigo-300 rounded-2xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <span class="inline-block bg-indigo-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full uppercase">Gincana 3A — Teatro em Família</span>
             <h3 class="text-xl font-bold text-indigo-800 mt-1">🎭 Monte Sua Missão no Banheiro!</h3>
-            <p class="text-xs sm:text-sm text-indigo-700 m-0">Escolha o personagem, a missão e o efeito mágico para encenar em casa!</p>
+            <p class="text-xs sm:text-sm text-indigo-700 m-0">Combine personagem, temperatura da água, missão e surpresa mágica para encenar em casa!</p>
           </div>
-          <button type="button" onclick="playSfx('click'); speakText('Vamos fazer um teatrinho! Escolha quem vai falar, qual é a missão no banheiro e o que acontece com a espuma! Depois aperte Ouvir Nossa Cena!', 'pt-BR', false)"
-            class="bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-300 font-extrabold text-xs px-3 py-2 rounded-xl">
-            🔊 Explicar Teatro
-          </button>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="randomizeRoleplay()" class="bg-fuchsia-500 hover:bg-fuchsia-600 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl shadow-sm active:scale-95 transition">
+              🎲 Sortear Cena
+            </button>
+            <button type="button" onclick="playSfx('click'); speakText('Vamos fazer um teatrinho! Escolha quem vai falar, como está a água, qual é a missão e a surpresa mágica! Depois aperte Ouvir Nossa Cena!', 'pt-BR', false)"
+              class="bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-300 font-extrabold text-xs px-3 py-2 rounded-xl">
+              🔊 Explicar
+            </button>
+          </div>
         </div>
 
-        <div class="grid sm:grid-cols-3 gap-3 text-sm">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
           <div class="bg-white rounded-xl p-3 border border-indigo-200">
             <div class="font-extrabold text-indigo-700 text-xs uppercase mb-2">1. Quem dá a missão?</div>
             <div class="flex gap-2">
@@ -911,19 +841,27 @@
             </div>
           </div>
           <div class="bg-white rounded-xl p-3 border border-indigo-200">
-            <div class="font-extrabold text-indigo-700 text-xs uppercase mb-2">2. Qual é a Missão?</div>
+            <div class="font-extrabold text-indigo-700 text-xs uppercase mb-2">2. Como está a água?</div>
             <div class="flex flex-wrap gap-1.5">
-              <button type="button" onclick="setRoleplay('mission','teeth')" class="px-2 py-1 rounded-lg text-xs font-bold bg-cyan-100 hover:bg-cyan-200">🦷 Dentes</button>
-              <button type="button" onclick="setRoleplay('mission','face')" class="px-2 py-1 rounded-lg text-xs font-bold bg-sky-100 hover:bg-sky-200">😊 Rosto</button>
-              <button type="button" onclick="setRoleplay('mission','hands')" class="px-2 py-1 rounded-lg text-xs font-bold bg-teal-100 hover:bg-teal-200">🧼 Mãos</button>
+              <button type="button" onclick="setRoleplay('water','warm')" class="px-2 py-1 rounded-lg text-xs font-bold bg-amber-100 hover:bg-amber-200">♨️ Warm</button>
+              <button type="button" onclick="setRoleplay('water','cold')" class="px-2 py-1 rounded-lg text-xs font-bold bg-sky-100 hover:bg-sky-200">🥶 Cold</button>
+              <button type="button" onclick="setRoleplay('water','refreshing')" class="px-2 py-1 rounded-lg text-xs font-bold bg-teal-100 hover:bg-teal-200">💧 Fresh</button>
             </div>
           </div>
           <div class="bg-white rounded-xl p-3 border border-indigo-200">
-            <div class="font-extrabold text-indigo-700 text-xs uppercase mb-2">3. Surpresa Mágica!</div>
+            <div class="font-extrabold text-indigo-700 text-xs uppercase mb-2">3. Qual é a Missão?</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="setRoleplay('mission','teeth')" class="px-2 py-1 rounded-lg text-xs font-bold bg-cyan-100 hover:bg-cyan-200">🦷 Dentes</button>
+              <button type="button" onclick="setRoleplay('mission','face')" class="px-2 py-1 rounded-lg text-xs font-bold bg-sky-100 hover:bg-sky-200">😊 Rosto</button>
+              <button type="button" onclick="setRoleplay('mission','hands')" class="px-2 py-1 rounded-lg text-xs font-bold bg-emerald-100 hover:bg-emerald-200">🧼 Mãos</button>
+            </div>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-indigo-200">
+            <div class="font-extrabold text-indigo-700 text-xs uppercase mb-2">4. Surpresa Mágica!</div>
             <div class="flex flex-wrap gap-1.5">
               <button type="button" onclick="setRoleplay('twist','bubbles')" class="px-2 py-1 rounded-lg text-xs font-bold bg-pink-100 hover:bg-pink-200">🫧 Bolhas!</button>
               <button type="button" onclick="setRoleplay('twist','bugs')" class="px-2 py-1 rounded-lg text-xs font-bold bg-amber-100 hover:bg-amber-200">👾 Bichinhos!</button>
-              <button type="button" onclick="setRoleplay('twist','shiny')" class="px-2 py-1 rounded-lg text-xs font-bold bg-emerald-100 hover:bg-emerald-200">✨ Brilhante!</button>
+              <button type="button" onclick="setRoleplay('twist','shiny')" class="px-2 py-1 rounded-lg text-xs font-bold bg-lime-100 hover:bg-lime-200">✨ Brilhante!</button>
             </div>
           </div>
         </div>
@@ -1211,11 +1149,11 @@
         <div class="text-5xl">✨🦷🏆✨</div>
         <h3 class="text-2xl sm:text-3xl font-bold m-0">Parabéns, Dentes Brilhantes!</h3>
         <p class="text-sm sm:text-base text-cyan-50 max-w-2xl mx-auto m-0">
-          Missão cumprida, <strong id="cert-student-name">Super Herói(na)</strong>! Seus dentes estão limpinhos e protegidos, e seu rosto está pronto para sorrir o dia todo! Você é um expert em ficar cheiroso em inglês!
+          Missão cumprida, <strong id="cert-student-name">Super Herói(na)</strong>! Seus dentes estão limpinhos e protegidos, e você já sabe conversar em inglês sobre toda a rotina do banheiro com dezenas de respostas diferentes!
         </p>
         <div class="no-print pt-2 flex flex-wrap justify-center gap-3">
           <a href="https://espaco-liberdade.github.io/CasaBilingueKids/" class="bg-white/20 hover:bg-white/30 border-2 border-white text-white font-extrabold px-5 py-3 rounded-2xl active:scale-95 transition">
-            🏠 Voltar ao Menu
+            🏠 Voltar ao Menu do Curso
           </a>
           <button type="button" onclick="exportToPDF()" class="bg-white text-cyan-700 hover:bg-cyan-50 font-extrabold px-6 py-3 rounded-2xl shadow-md active:scale-95 transition">
             📄 Salvar Meu Aulão em PDF
@@ -1345,7 +1283,7 @@
         </button>
         <button type="button" onclick="resetEverything()" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-extrabold py-3 px-4 rounded-2xl text-sm text-left flex items-center gap-3 transition">
           <span class="text-2xl">🗑️</span>
-          <span>Apagar tudo e zerar a Aula 2 (desenhos, nome e estrelas)</span>
+          <span>Apagar tudo e zerar a Aula 2 (desenhos, nome, escolhas e estrelas)</span>
         </button>
         <button type="button" onclick="closeResetModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-2xl text-sm transition">
           Cancelar
@@ -1359,9 +1297,10 @@
   <!-- ===================================================================== -->
   <script>
     /* =======================================================================
-       1. DADOS COMPLETOS DA AULA 2 (100% PRESERVADO + TURBINADO)
+       1. DADOS COMPLETOS DA AULA 2 (VOCABULÁRIO, 20 SITUAÇÕES FLEXÍVEIS,
+          4 DIÁLOGOS INÉDITOS COM MÚLTIPLAS ESCOLHAS E HISTÓRIA)
     ======================================================================= */
-    const STORAGE_KEY = 'super_aulao_kids_aula2_v1';
+    const STORAGE_KEY = 'casa_bilingue_kids_aula2_v2';
 
     const VOCAB_DATA = [
       // HIGIENE (10)
@@ -1388,45 +1327,509 @@
       { en: 'Shower', pt: 'Chuveiro', ipa: '/ˈʃaʊər/', ph: '(SHÁU-ER)', emoji: '🛁', cat: 'bathroom', bg: 'bg-teal-50' }
     ];
 
+    /* -----------------------------------------------------------------------
+       SESSÃO 2: 20 SITUAÇÕES ÚNICAS NO BANHEIRO
+       (3 MODOS DE PERGUNTA DO PAI/MÃE x 4 A 6 RESPOSTAS REAIS DA CRIANÇA)
+    ----------------------------------------------------------------------- */
     const PHRASE_GROUPS = [
       {
         title: '🪥 Bloco 1: Escovando os Dentes (1 a 6)',
         pairs: [
-          { gEn: 'Brush your teeth!', gPt: 'Escove seus dentes!', gIpa: '/brʌʃ jʊər tiːθ/', gPh: '(BRÃSH IÓR TÍTH)', kEn: 'I will brush my teeth!', kPt: 'Vou escovar meus dentes!', kIpa: '/aɪ wɪl brʌʃ maɪ tiːθ/', kPh: '(ÁI UÍL BRÃSH MÁI TÍTH!)' },
-          { gEn: 'Get your toothbrush.', gPt: 'Pegue sua escova de dentes.', gIpa: '/ɡɛt jʊər ˈtuːθbrʌʃ/', gPh: '(GUÉT IÓR TÚTH-BRÃSH)', kEn: 'I have my toothbrush.', kPt: 'Eu tenho minha escova.', kIpa: '/aɪ hæv maɪ ˈtuːθbrʌʃ/', kPh: '(ÁI RÉV MÁI TÚTH-BRÃSH)' },
-          { gEn: 'Put toothpaste on it.', gPt: 'Coloque pasta nela.', gIpa: '/pʊt ˈtuːθpeɪst ɒn ɪt/', gPh: '(PÚT TÚTH-PÊIST ÓN IT)', kEn: 'Just a little bit!', kPt: 'Só um pouquinho!', kIpa: '/dʒʌst ə ˈlɪtəl bɪt/', kPh: '(DJÂST A LÍ-TAL BIT!)' },
-          { gEn: 'Rinse your mouth.', gPt: 'Enxágue sua boca.', gIpa: '/rɪns jʊər maʊθ/', gPh: '(RINS IÓR MÁUTH)', kEn: 'Swish, swish, spit!', kPt: 'Bochecha, bochecha, cospe!', kIpa: '/swɪʃ swɪʃ spɪt/', kPh: '(SUÍSH, SUÍSH, SPIT!)' },
-          { gEn: 'Did you brush well?', gPt: 'Você escovou bem?', gIpa: '/dɪd juː brʌʃ wɛl/', gPh: '(DID IU BRÃSH UÉL?)', kEn: 'Yes, look at my teeth!', kPt: 'Sim, olhe meus dentes!', kIpa: '/jɛs lʊk æt maɪ tiːθ/', kPh: '(IÉS, LÚK ÉT MÁI TÍTH!)' },
-          { gEn: "Spit it out. Don't swallow.", gPt: 'Cuspa. Não engula.', gIpa: '/spɪt ɪt aʊt doʊnt ˈswɒloʊ/', gPh: '(SPIT IT ÁUT. DÔUNT SUÓ-LOU.)', kEn: 'I spit it in the sink.', kPt: 'Eu cuspi na pia.', kIpa: '/aɪ spɪt ɪt ɪn ðə sɪŋk/', kPh: '(ÁI SPIT IT IN DÃ SÍNK.)' }
+          {
+            id: 'a2_p1',
+            topic: '1. Pegando a Escova de Dentes',
+            guide: [
+              { emoji: '🪥', en: 'Get your toothbrush, please!', pt: 'Pegue sua escova de dentes, por favor!', ipa: '/ɡɛt jʊər ˈtuːθbrʌʃ pliːz/', ph: '(GUÉT IÓR TÚTH-BRÃSH, PLÍZ!)' },
+              { emoji: '🦸', en: 'Grab your superhero toothbrush!', pt: 'Pegue sua escova de super-herói!', ipa: '/ɡræb jʊər ˈsuːpərhɪəroʊ ˈtuːθbrʌʃ/', ph: '(GRÉB IÓR SÚ-PER-RÍ-ROU TÚTH-BRÃSH!)' },
+              { emoji: '🔍', en: 'Where is your toothbrush today?', pt: 'Onde está sua escova de dentes hoje?', ipa: '/wɛər ɪz jʊər ˈtuːθbrʌʃ təˈdeɪ/', ph: '(UÉR ÍZ IÓR TÚTH-BRÃSH TU-DÊI?)' }
+            ],
+            kid: [
+              { emoji: '✋', en: 'I have my toothbrush!', pt: 'Eu estou com a minha escova!', ipa: '/aɪ hæv maɪ ˈtuːθbrʌʃ/', ph: '(ÁI RÉV MÁI TÚTH-BRÃSH!)' },
+              { emoji: '🔵', en: 'Here is my favorite blue one!', pt: 'Aqui está a minha azul favorita!', ipa: '/hɪər ɪz maɪ ˈfeɪvərɪt bluː wʌn/', ph: '(RÍR ÍZ MÁI FÊI-VO-RET BLÚ UÂN!)' },
+              { emoji: '🥤', en: 'It is right here in the cup!', pt: 'Ela está bem aqui no copinho!', ipa: '/ɪt ɪz raɪt hɪər ɪn ðə kʌp/', ph: '(ÍT ÍZ RÁIT RÍR IN DÃ CÃP!)' },
+              { emoji: '🪜', en: "I can't reach it! Help me, please.", pt: 'Não alcanço! Me ajude, por favor.', ipa: '/aɪ kænt riːtʃ ɪt hɛlp miː pliːz/', ph: '(ÁI KÉNT RÍTCH ÍT! RÉLP MÍ, PLÍZ.)' },
+              { emoji: '💧', en: 'First I wet my toothbrush!', pt: 'Primeiro eu molho a minha escova!', ipa: '/fɜːrst aɪ wɛt maɪ ˈtuːθbrʌʃ/', ph: '(FÂRST ÁI UÉT MÁI TÚTH-BRÃSH!)' }
+            ]
+          },
+          {
+            id: 'a2_p2',
+            topic: '2. Colocando a Pasta e Escolhendo o Sabor 🧪',
+            guide: [
+              { emoji: '🧪', en: 'Put a little toothpaste on it.', pt: 'Coloque um pouco de pasta nela.', ipa: '/pʊt ə ˈlɪtəl ˈtuːθpeɪst ɒn ɪt/', ph: '(PÚT A LÍ-TAL TÚTH-PÊIST ÓN IT)' },
+              { emoji: '🍓', en: 'Which toothpaste flavor do you want?', pt: 'Qual sabor de pasta de dente você quer?', ipa: '/wɪtʃ ˈtuːθpeɪst ˈfleɪvər duː juː wɒnt/', ph: '(UÍTCH TÚTH-PÊIST FLÊI-VER DÚ IÚ UÓNT?)' },
+              { emoji: '🤏', en: 'Squirt a tiny pea-sized drop!', pt: 'Esguiche uma gotinha do tamanho de uma ervilha!', ipa: '/skwɜːrt ə ˈtaɪni piː saɪzd drɒp/', ph: '(S-KUÂRT A TÁI-NI PÍ-SÁIZD DRÓP!)' }
+            ],
+            kid: [
+              { emoji: '🤏', en: 'Just a little bit!', pt: 'Só um pouquinho!', ipa: '/dʒʌst ə ˈlɪtəl bɪt/', ph: '(DJÂST A LÍ-TAL BIT!)' },
+              { emoji: '🍓', en: 'I want the strawberry toothpaste!', pt: 'Eu quero a pasta de morango!', ipa: '/aɪ wɒnt ðə ˈstrɔːbɛri ˈtuːθpeɪst/', ph: '(ÁI UÓNT DÃ S-TRÓ-BÉ-RI TÚTH-PÊIST!)' },
+              { emoji: '🌿', en: 'Minty toothpaste! So fresh!', pt: 'Pasta de menta! Tão refrescante!', ipa: '/ˈmɪnti ˈtuːθpeɪst soʊ frɛʃ/', ph: '(MÍN-TI TÚTH-PÊIST! SÔU FRÉSH!)' },
+              { emoji: '🍬', en: 'Bubblegum flavor, yummy!', pt: 'Sabor tutti-frutti, que delícia!', ipa: '/ˈbʌbəlɡʌm ˈfleɪvər ˈjʌmi/', ph: '(BÃ-BOL-GÃM FLÊI-VER, IÃ-MI!)' },
+              { emoji: '💪', en: 'Watch! I can squeeze it myself!', pt: 'Olhe! Eu consigo apertar sozinho(a)!', ipa: '/wɒtʃ aɪ kæn skwiːz ɪt maɪˈsɛlf/', ph: '(UÓTCH! ÁI KÉN S-KUÍZ ÍT MÁI-SÉLF!)' },
+              { emoji: '😅', en: 'Oops! I squeezed too much!', pt: 'Opa! Eu apertei demais!', ipa: '/uːps aɪ skwiːzd tuː mʌtʃ/', ph: '(ÚPS! ÁI S-KUÍZD TÚ MÂTCH!)' }
+            ]
+          },
+          {
+            id: 'a2_p3',
+            topic: '3. Hora de Escovar os Dentes',
+            guide: [
+              { emoji: '🦷', en: 'Brush your teeth well!', pt: 'Escove bem os seus dentes!', ipa: '/brʌʃ jʊər tiːθ wɛl/', ph: '(BRÃSH IÓR TÍTH UÉL!)' },
+              { emoji: '🔄', en: 'Brush in little circles, up and down!', pt: 'Escove em bolinhas, pra cima e pra baixo!', ipa: '/brʌʃ ɪn ˈlɪtəl ˈsɜːrkəlz ʌp ænd daʊn/', ph: '(BRÃSH IN LÍ-TAL SÂR-KOLS, ÃP ÉND DÁUN!)' },
+              { emoji: '👅', en: "Don't forget the back teeth and tongue!", pt: 'Não esqueça dos dentes de trás e da língua!', ipa: '/doʊnt fərˈɡɛt ðə bæk tiːθ ænd tʌŋ/', ph: '(DÔUNT FOR-GUÉT DÃ BÉK TÍTH ÉND TÃNG!)' }
+            ],
+            kid: [
+              { emoji: '🦸', en: 'I will brush my teeth super well!', pt: 'Vou escovar meus dentes super bem!', ipa: '/aɪ wɪl brʌʃ maɪ tiːθ ˈsuːpər wɛl/', ph: '(ÁI UÍL BRÃSH MÁI TÍTH SÚ-PER UÉL!)' },
+              { emoji: '😆', en: 'Haha, brushing my tongue tickles!', pt: 'Haha, escovar a língua faz cócegas!', ipa: '/ˈbrʌʃɪŋ maɪ tʌŋ ˈtɪkəlz/', ph: '(BRÃ-SHIN MÁI TÃNG TÍ-KOLS!)' },
+              { emoji: '🫧', en: 'Look at all this white foam!', pt: 'Olhe quanta espuma branca!', ipa: '/lʊk æt ɔːl ðɪs waɪt foʊm/', ph: '(LÚK ÉT ÓL DÍS UÁIT FÔUM!)' },
+              { emoji: '⏰', en: 'Am I done brushing yet?', pt: 'Eu já terminei de escovar?', ipa: '/æm aɪ dʌn ˈbrʌʃɪŋ jɛt/', ph: '(ÉM ÁI DÂN BRÃ-SHIN IÉT?)' },
+              { emoji: '😁', en: 'Check the front and back teeth!', pt: 'Veja os dentes da frente e de trás!', ipa: '/tʃɛk ðə frʌnt ænd bæk tiːθ/', ph: '(TCHÉK DÃ FRÂNT ÉND BÉK TÍTH!)' }
+            ]
+          },
+          {
+            id: 'a2_p4',
+            topic: '4. Cuspir na Pia (Não Engolir!)',
+            guide: [
+              { emoji: '🚰', en: "Spit it out. Don't swallow!", pt: 'Cuspa fora. Não engula!', ipa: '/spɪt ɪt aʊt doʊnt ˈswɒloʊ/', ph: '(SPIT IT ÁUT. DÔUNT SUÓ-LOU!)' },
+              { emoji: '🫧', en: 'Spit all the bubbles into the sink!', pt: 'Cuspa toda a espuma na pia!', ipa: '/spɪt ɔːl ðə ˈbʌbəlz ˈɪntuː ðə sɪŋk/', ph: '(SPIT ÓL DÃ BÃ-BOLS ÍN-TU DÃ SÍNK!)' },
+              { emoji: '👇', en: 'Lean over the sink and spit!', pt: 'Incline-se sobre a pia e cuspa!', ipa: '/liːn ˈoʊvər ðə sɪŋk ænd spɪt/', ph: '(LÍN ÔU-VER DÃ SÍNK ÉND SPIT!)' }
+            ],
+            kid: [
+              { emoji: '🎯', en: 'I spit it right in the sink!', pt: 'Eu cuspi bem na pia!', ipa: '/aɪ spɪt ɪt raɪt ɪn ðə sɪŋk/', ph: '(ÁI SPIT IT RÁIT IN DÃ SÍNK!)' },
+              { emoji: '🫧', en: 'Ptooey! Goodbye, foam!', pt: 'Ptui! Tchau, espuma!', ipa: '/ɡʊdˈbaɪ foʊm/', ph: '(GÚD-BÁI, FÔUM!)' },
+              { emoji: '😜', en: 'I promise I did not swallow it!', pt: 'Prometo que eu não engoli!', ipa: '/aɪ ˈprɒmɪs aɪ dɪd nɒt ˈswɒloʊ ɪt/', ph: '(ÁI PRÓ-MES ÁI DID NÓT SUÓ-LOU IT!)' },
+              { emoji: '😮', en: 'Wait, there is still more foam!', pt: 'Espera, ainda tem mais espuma!', ipa: '/weɪt ðɛər ɪz stɪl mɔːr foʊm/', ph: '(UÊIT, DÉR ÍZ STÍL MÓR FÔUM!)' }
+            ]
+          },
+          {
+            id: 'a2_p5',
+            topic: '5. Enxaguando a Boca',
+            guide: [
+              { emoji: '💧', en: 'Now rinse your mouth with water.', pt: 'Agora enxágue a boca com água.', ipa: '/naʊ rɪns jʊər maʊθ wɪð ˈwɔːtər/', ph: '(NÁU RINS IÓR MÁUTH UÍF UÓ-TÃR)' },
+              { emoji: '🥤', en: 'Take a sip and swish it around!', pt: 'Tome um golinho e faça bochecho!', ipa: '/teɪk ə sɪp ænd swɪʃ ɪt əˈraʊnd/', ph: '(TÊIK A SÍP ÉND SUÍSH IT A-RÁUND!)' },
+              { emoji: '✨', en: 'Rinse your mouth and your toothbrush too!', pt: 'Enxágue a boca e a sua escova também!', ipa: '/rɪns jʊər maʊθ ænd jʊər ˈtuːθbrʌʃ tuː/', ph: '(RINS IÓR MÁUTH ÉND IÓR TÚTH-BRÃSH TÚ!)' }
+            ],
+            kid: [
+              { emoji: '🌊', en: 'Swish, swish, spit!', pt: 'Bochecha, bochecha, cospe!', ipa: '/swɪʃ swɪʃ spɪt/', ph: '(SUÍSH, SUÍSH, SPIT!)' },
+              { emoji: '🐡', en: 'Look at my big pufferfish cheeks!', pt: 'Olhe minhas bochechas de baiacu!', ipa: '/lʊk æt maɪ bɪɡ ˈpʌfərfɪʃ tʃiːks/', ph: '(LÚK ÉT MÁI BÍG PÃ-FER-FÍSH TCHÍKS!)' },
+              { emoji: '🥤', en: 'Can I use my little cup?', pt: 'Posso usar o meu copinho?', ipa: '/kæn aɪ juːz maɪ ˈlɪtəl kʌp/', ph: '(KÉN ÁI IÚZ MÁI LÍ-TAL CÃP?)' },
+              { emoji: '🥶', en: 'Brrr! The rinsing water is chilly!', pt: 'Brrr! A água do enxágue está geladinha!', ipa: '/ðə ˈrɪnsɪŋ ˈwɔːtər ɪz ˈtʃɪli/', ph: '(DÃ RÍN-SIN UÓ-TÃR ÍZ TCHÍ-LI!)' },
+              { emoji: '😁', en: 'All rinsed! Look at my teeth!', pt: 'Tudo enxaguado! Olhe meus dentes!', ipa: '/ɔːl rɪnst lʊk æt maɪ tiːθ/', ph: '(ÓL RÍNST! LÚK ÉT MÁI TÍTH!)' }
+            ]
+          },
+          {
+            id: 'a2_p6',
+            topic: '6. Usando o Fio Dental',
+            guide: [
+              { emoji: '🧵', en: 'Time to use the dental floss!', pt: 'Hora de usar o fio dental!', ipa: '/taɪm tuː juːz ðə ˈdɛntəl flɒs/', ph: '(TÁIM TÚ IÚZ DÃ DÉN-TAL FLÓS!)' },
+              { emoji: '🦷', en: "Let's clean between your teeth!", pt: 'Vamos limpar entre os seus dentinhos!', ipa: '/lɛts kliːn bɪˈtwiːn jʊər tiːθ/', ph: '(LÉTS CLÍN BI-TUÍN IÓR TÍTH!)' },
+              { emoji: '😮', en: 'Open wide like a lion for the floss!', pt: 'Abra um bocão de leão para o fio dental!', ipa: '/ˈoʊpən waɪd laɪk ə ˈlaɪən fɔːr ðə flɒs/', ph: '(ÔU-PEN UÁID LÁIK A LÁI-ON FÓR DÃ FLÓS!)' }
+            ],
+            kid: [
+              { emoji: '🤝', en: 'Help me, please!', pt: 'Me ajude, por favor!', ipa: '/hɛlp miː pliːz/', ph: '(RÉLP MÍ, PLÍZ!)' },
+              { emoji: '🦁', en: 'Aaaah! Look how wide I can open!', pt: 'Aaaah! Olha o tamanho do meu bocão!', ipa: '/lʊk haʊ waɪd aɪ kæn ˈoʊpən/', ph: '(LÚK RÁU UÁID ÁI KÉN ÔU-PEN!)' },
+              { emoji: '🌟', en: 'Let me try doing the front teeth!', pt: 'Deixa eu tentar nos dentes da frente!', ipa: '/lɛt miː traɪ ˈduːɪŋ ðə frʌnt tiːθ/', ph: '(LÉT MÍ TRÁI DÚ-IN DÃ FRÂNT TÍTH!)' },
+              { emoji: '😄', en: 'Be super gentle, okay?', pt: 'Vai bem devagarinho, tá bom?', ipa: '/biː ˈsuːpər ˈdʒɛntəl oʊˈkeɪ/', ph: '(BÍ SÚ-PER DJÊN-TAL, OKÊI?)' }
+            ]
+          }
         ]
       },
       {
-        title: '🧼 Bloco 2: Rosto Brilhante & Fio Dental (7 a 12)',
+        title: '🧼 Bloco 2: Temperatura da Água, Sabonete, Mãos e Banho (7 a 12)',
         pairs: [
-          { gEn: 'Wash your face.', gPt: 'Lave seu rosto.', gIpa: '/wɒʃ jʊər feɪs/', gPh: '(UÓSH IÓR FÊIS)', kEn: 'The water is nice!', kPt: 'A água está boa!', kIpa: '/ðə ˈwɔːtər ɪz naɪs/', kPh: '(DÃ UÓ-TÃR ÍZ NÁIS!)' },
-          { gEn: 'Get the soap, please.', gPt: 'Pegue o sabonete, por favor.', gIpa: '/ɡɛt ðə soʊp pliːz/', gPh: '(GUÉT DÃ SÔUP, PLÍZ.)', kEn: 'Here is the soap.', kPt: 'Aqui está o sabonete.', kIpa: '/hɪər ɪz ðə soʊp/', kPh: '(RÍAR ÍZ DÃ SÔUP.)' },
-          { gEn: 'Dry your face.', gPt: 'Seque seu rosto.', gIpa: '/draɪ jʊər feɪs/', gPh: '(DRÁI IÓR FÊIS)', kEn: 'I need a towel.', kPt: 'Preciso de uma toalha.', kIpa: '/aɪ niːd ə ˈtaʊəl/', kPh: '(ÁI NÍD A TÁ-UÃL.)' },
-          { gEn: 'Look in the mirror!', gPt: 'Olhe no espelho!', gIpa: '/lʊk ɪn ðə ˈmɪrər/', gPh: '(LÚK IN DÃ MÍ-RÃR!)', kEn: 'I am clean and shiny!', kPt: 'Estou limpo e brilhante!', kIpa: '/aɪ æm kliːn ænd ˈʃaɪni/', kPh: '(ÁI ÉM CLÍN ÉND SHÁI-NI!)' },
-          { gEn: 'Use the dental floss.', gPt: 'Use o fio dental.', gIpa: '/juːz ðə ˈdɛntəl flɒs/', gPh: '(IÚZ DÃ DÉN-TAL FLÓS.)', kEn: 'Help me, please.', kPt: 'Me ajude, por favor.', kIpa: '/hɛlp miː pliːz/', kPh: '(RÉLP MÍ, PLÍZ.)' },
-          { gEn: 'Put it away.', gPt: 'Guarde-o.', gIpa: '/pʊt ɪt əˈweɪ/', gPh: '(PUT IT A-UÊI.)', kEn: 'Okay, I put it in the cup.', kPt: 'Ok, coloquei no copo.', kIpa: '/oʊˈkeɪ aɪ pʊt ɪt ɪn ðə kʌp/', kPh: '(OKÊI, ÁI PUT IT IN DÃ CÃP.)' }
+          {
+            id: 'a2_p7',
+            topic: '7. Como Está a Água? 💧',
+            guide: [
+              { emoji: '💧', en: 'How is the water today?', pt: 'Como está a água hoje?', ipa: '/haʊ ɪz ðə ˈwɔːtər təˈdeɪ/', ph: '(RÁU ÍZ DÃ UÓ-TÃR TU-DÊI?)' },
+              { emoji: '🌡️', en: 'Check the water! Is it too hot or cold?', pt: 'Veja a água! Está muito quente ou fria?', ipa: '/tʃɛk ðə ˈwɔːtər ɪz ɪt tuː hɒt ɔːr koʊld/', ph: '(TCHÉK DÃ UÓ-TÃR! ÍZ IT TÚ RÓT ÓR CÔULD?)' },
+              { emoji: '🖐️', en: 'Feel the water with your hand first!', pt: 'Sinta a água com a mãozinha primeiro!', ipa: '/fiːl ðə ˈwɔːtər wɪð jʊər hænd fɜːrst/', ph: '(FÍL DÃ UÓ-TÃR UÍF IÓR RÉND FÂRST!)' }
+            ],
+            kid: [
+              { emoji: '😊', en: 'The water is warm and nice!', pt: 'A água está morninha e gostosa!', ipa: '/ðə ˈwɔːtər ɪz wɔːrm ænd naɪs/', ph: '(DÃ UÓ-TÃR ÍZ UÓRM ÉND NÁIS!)' },
+              { emoji: '🥶', en: 'Brrr! The water is freezing cold!', pt: 'Brrr! A água está congelando de fria!', ipa: '/ðə ˈwɔːtər ɪz ˈfriːzɪŋ koʊld/', ph: '(DÃ UÓ-TÃR ÍZ FRÍ-ZIN CÔULD!)' },
+              { emoji: '🥵', en: 'Whoa, it is too hot! Add cold water!', pt: 'Uau, está quente demais! Coloca água fria!', ipa: '/ɪt ɪz tuː hɒt æd koʊld ˈwɔːtər/', ph: '(ÍT ÍZ TÚ RÓT! ÉD CÔULD UÓ-TÃR!)' },
+              { emoji: '✨', en: 'Mmm, it is just right!', pt: 'Mmm, está na temperatura perfeita!', ipa: '/ɪt ɪz dʒʌst raɪt/', ph: '(ÍT ÍZ DJÂST RÁIT!)' },
+              { emoji: '💦', en: 'Splash! It feels so refreshing!', pt: 'Tchibum! Está tão refrescante!', ipa: '/splæʃ ɪt fiːlz soʊ rɪˈfrɛʃɪŋ/', ph: '(S-PLÉSH! ÍT FÍLS SÔU RI-FRÉ-SHIN!)' },
+              { emoji: '😆', en: 'Haha, the water tickles my fingers!', pt: 'Haha, a água faz cócegas nos meus dedos!', ipa: '/ðə ˈwɔːtər ˈtɪkəlz maɪ ˈfɪŋɡərz/', ph: '(DÃ UÓ-TÃR TÍ-KOLS MÁI FÍN-GUERS!)' }
+            ]
+          },
+          {
+            id: 'a2_p8',
+            topic: '8. Pegando o Sabonete',
+            guide: [
+              { emoji: '🧼', en: 'Get the soap, please.', pt: 'Pegue o sabonete, por favor.', ipa: '/ɡɛt ðə soʊp pliːz/', ph: '(GUÉT DÃ SÔUP, PLÍZ.)' },
+              { emoji: '🫧', en: 'Squirt some liquid soap on your hands!', pt: 'Esguiche um pouco de sabonete líquido nas mãos!', ipa: '/skwɜːrt sʌm ˈlɪkwɪd soʊp ɒn jʊər hændz/', ph: '(S-KUÂRT SÂM LÍ-KUID SÔUP ÓN IÓR RÉNDS!)' },
+              { emoji: '🫧', en: "Let's make lots of soapy bubbles!", pt: 'Vamos fazer muitas bolhas de sabão!', ipa: '/lɛts meɪk lɒts əv ˈsoʊpi ˈbʌbəlz/', ph: '(LÉTS MÊIK LÓTS ÓV SÔU-PI BÃ-BOLS!)' }
+            ],
+            kid: [
+              { emoji: '🧼', en: 'Here is the soap!', pt: 'Aqui está o sabonete!', ipa: '/hɪər ɪz ðə soʊp/', ph: '(RÍAR ÍZ DÃ SÔUP!)' },
+              { emoji: '😂', en: 'Whoa! The soap is super slippery!', pt: 'Uau! O sabonete está super escorregadio!', ipa: '/ðə soʊp ɪz ˈsuːpər ˈslɪpəri/', ph: '(DÃ SÔUP ÍZ SÚ-PER S-LÍ-PE-RI!)' },
+              { emoji: '🌸', en: 'Mmm, this soap smells like flowers!', pt: 'Mmm, esse sabonete tem cheiro de flores!', ipa: '/ðɪs soʊp smɛlz laɪk ˈflaʊərz/', ph: '(DÍS SÔUP SMÉLS LÁIK FLÁU-ERS!)' },
+              { emoji: '🫧', en: 'Pump, pump! Look at the foam!', pt: 'Aperta, aperta! Olha a espuma!', ipa: '/pʌmp pʌmp lʊk æt ðə foʊm/', ph: '(PÃMP, PÃMP! LÚK ÉT DÃ FÔUM!)' },
+              { emoji: '🙌', en: 'My hands are full of bubbles!', pt: 'Minhas mãos estão cheias de bolhas!', ipa: '/maɪ hændz ɑːr fʊl əv ˈbʌbəlz/', ph: '(MÁI RÉNDS ÁR FÚL ÓV BÃ-BOLS!)' }
+            ]
+          },
+          {
+            id: 'a2_p9',
+            topic: '9. Lavando Bem as Mãos',
+            guide: [
+              { emoji: '🙌', en: 'Wash your hands really well!', pt: 'Lave suas mãos bem lavadinhas!', ipa: '/wɒʃ jʊər hændz ˈrɪəli wɛl/', ph: '(UÓSH IÓR RÉNDS RÍ-LI UÉL!)' },
+              { emoji: '🖐️', en: 'Rub between your fingers and thumbs!', pt: 'Esfregue entre os dedos e os dedões!', ipa: '/rʌb bɪˈtwiːn jʊər ˈfɪŋɡərz ænd θʌmz/', ph: '(RÃB BI-TUÍN IÓR FÍN-GUERS ÉND THÃMS!)' },
+              { emoji: '🦠', en: "Let's wash away all the germs!", pt: 'Vamos mandar embora todos os bichinhos das mãos!', ipa: '/lɛts wɒʃ əˈweɪ ɔːl ðə dʒɜːrmz/', ph: '(LÉTS UÓSH A-UÊI ÓL DÃ DJÂRMS!)' }
+            ],
+            kid: [
+              { emoji: '🫧', en: 'Scrub, scrub, scrub!', pt: 'Esfrega, esfrega, esfrega!', ipa: '/skrʌb skrʌb skrʌb/', ph: '(S-CRÃB, S-CRÃB, S-CRÃB!)' },
+              { emoji: '🎵', en: "I'm singing Happy Birthday while I wash!", pt: 'Estou cantando Parabéns enquanto lavo!', ipa: '/aɪm ˈsɪŋɪŋ ˈhæpi ˈbɜːrθdeɪ waɪl aɪ wɒʃ/', ph: '(ÁIM SÍN-GUIN RÉ-PI BÂRF-DÊI UÁIL ÁI UÓSH!)' },
+              { emoji: '🧤', en: 'Look! I made bubble gloves!', pt: 'Olhe! Eu fiz luvas de bolhas!', ipa: '/lʊk aɪ meɪd ˈbʌbəl ɡlʌvz/', ph: '(LÚK! ÁI MÊID BÃ-BOL GLÃVS!)' },
+              { emoji: '👋', en: 'Bye-bye, tiny germs!', pt: 'Tchau tchau, germes pequenininhos!', ipa: '/baɪ baɪ ˈtaɪni dʒɜːrmz/', ph: '(BÁI BÁI, TÁI-NI DJÂRMS!)' },
+              { emoji: '✨', en: 'My hands are squeaky clean!', pt: 'Minhas mãos estão limpíssimas!', ipa: '/maɪ hændz ɑːr ˈskwiːki kliːn/', ph: '(MÁI RÉNDS ÁR S-KUÍ-KI CLÍN!)' }
+            ]
+          },
+          {
+            id: 'a2_p10',
+            topic: '10. Lavando o Rosto',
+            guide: [
+              { emoji: '😊', en: 'Wash your face, please.', pt: 'Lave o seu rosto, por favor.', ipa: '/wɒʃ jʊər feɪs pliːz/', ph: '(UÓSH IÓR FÊIS, PLÍZ)' },
+              { emoji: '💦', en: 'Close your eyes and splash your face!', pt: 'Feche os olhos e jogue aguinha no rosto!', ipa: '/kloʊz jʊər aɪz ænd splæʃ jʊər feɪs/', ph: '(CLÔUZ IÓR ÁIZ ÉND S-PLÉSH IÓR FÊIS!)' },
+              { emoji: '👃', en: 'Wash your cheeks, nose, and chin!', pt: 'Lave as bochechas, o nariz e o queixo!', ipa: '/wɒʃ jʊər tʃiːks noʊz ænd tʃɪn/', ph: '(UÓSH IÓR TCHÍKS, NÔUZ ÉND TCHÍN!)' }
+            ],
+            kid: [
+              { emoji: '😌', en: 'My eyes are closed tight!', pt: 'Meus olhos estão bem fechadinhos!', ipa: '/maɪ aɪz ɑːr kloʊzd taɪt/', ph: '(MÁI ÁIZ ÁR CLÔUZD TÁIT!)' },
+              { emoji: '💦', en: 'Splash! That woke me right up!', pt: 'Tchibum! Isso me acordou na hora!', ipa: '/splæʃ ðæt woʊk miː raɪt ʌp/', ph: '(S-PLÉSH! DÉT UÔUK MÍ RÁIT ÃP!)' },
+              { emoji: '🧼', en: 'Careful, no soap in my eyes!', pt: 'Cuidado, sem sabonete nos meus olhos!', ipa: '/ˈkɛərfəl noʊ soʊp ɪn maɪ aɪz/', ph: '(KÉR-FUL, NÔU SÔUP IN MÁI ÁIZ!)' },
+              { emoji: '😸', en: "I'm washing my face like a kitty cat!", pt: 'Estou lavando o rosto igual um gatinho!', ipa: '/aɪm ˈwɒʃɪŋ maɪ feɪs laɪk ə ˈkɪti kæt/', ph: '(ÁIM UÓ-SHIN MÁI FÊIS LÁIK A KÍ-TI KÉT!)' },
+              { emoji: '✨', en: 'All fresh and clean!', pt: 'Todo fresquinho e limpo!', ipa: '/ɔːl frɛʃ ænd kliːn/', ph: '(ÓL FRÉSH ÉND CLÍN!)' }
+            ]
+          },
+          {
+            id: 'a2_p11',
+            topic: '11. Secando com a Toalha',
+            guide: [
+              { emoji: '🧺', en: 'Dry your face and hands!', pt: 'Seque o rosto e as mãos!', ipa: '/draɪ jʊər feɪs ænd hændz/', ph: '(DRÁI IÓR FÊIS ÉND RÉNDS!)' },
+              { emoji: '☁️', en: 'Use the big, fluffy towel!', pt: 'Use a toalha grande e fofinha!', ipa: '/juːz ðə bɪɡ ˈflʌfi ˈtaʊəl/', ph: '(IÚZ DÃ BÍG FLÃ-FI TÁ-UÃL!)' },
+              { emoji: '🤲', en: 'Pat, pat, dry yourself gently!', pt: 'Batidinhas suaves para se secar!', ipa: '/pæt pæt draɪ jʊərˈsɛlf ˈdʒɛntli/', ph: '(PÉT, PÉT, DRÁI IÓR-SÉLF DJÊNT-LI!)' }
+            ],
+            kid: [
+              { emoji: '🧺', en: 'I need a towel, please!', pt: 'Eu preciso de uma toalha, por favor!', ipa: '/aɪ niːd ə ˈtaʊəl pliːz/', ph: '(ÁI NÍD A TÁ-UÃL, PLÍZ!)' },
+              { emoji: '☁️', en: 'Mmm, this towel is so soft!', pt: 'Mmm, essa toalha é tão macia!', ipa: '/ðɪs ˈtaʊəl ɪz soʊ sɒft/', ph: '(DÍS TÁ-UÃL ÍZ SÔU SÓFT!)' },
+              { emoji: '🦸', en: 'Look! My towel is a superhero cape!', pt: 'Olhe! Minha toalha é uma capa de herói!', ipa: '/lʊk maɪ ˈtaʊəl ɪz ə ˈsuːpərhɪəroʊ keɪp/', ph: '(LÚK! MÁI TÁ-UÃL ÍZ A SÚ-PER-RÍ-ROU KÊIP!)' },
+              { emoji: '🔍', en: 'Where is my hooded towel?', pt: 'Onde está minha toalha de capuz?', ipa: '/wɛər ɪz maɪ ˈhʊdɪd ˈtaʊəl/', ph: '(UÉR ÍZ MÁI RÚ-DED TÁ-UÃL?)' },
+              { emoji: '✅', en: 'Pat, pat! All dry now!', pt: 'Prontinho! Tudo seco agora!', ipa: '/pæt pæt ɔːl draɪ naʊ/', ph: '(PÉT, PÉT! ÓL DRÁI NÁU!)' }
+            ]
+          },
+          {
+            id: 'a2_p12',
+            topic: '12. Hora do Chuveiro & Xampu',
+            guide: [
+              { emoji: '🛁', en: 'Time to take a nice shower!', pt: 'Hora de tomar um banho gostoso!', ipa: '/taɪm tuː teɪk ə naɪs ˈʃaʊər/', ph: '(TÁIM TÚ TÊIK A NÁIS SHÁU-ER!)' },
+              { emoji: '🧴', en: "Let's wash your hair with shampoo!", pt: 'Vamos lavar seu cabelo com xampu!', ipa: '/lɛts wɒʃ jʊər hɛər wɪð ʃæmˈpuː/', ph: '(LÉTS UÓSH IÓR RÉAR UÍF SHAM-PÚ!)' },
+              { emoji: '🌧️', en: 'Step under the warm shower rain!', pt: 'Entre debaixo da chuvinha morna do chuveiro!', ipa: '/stɛp ˈʌndər ðə wɔːrm ˈʃaʊər reɪn/', ph: '(S-TÉP ÂN-DER DÃ UÓRM SHÁU-ER RÊIN!)' }
+            ],
+            kid: [
+              { emoji: '🦆', en: 'Can I bring my rubber ducky?', pt: 'Posso levar meu patinho de borracha?', ipa: '/kæn aɪ brɪŋ maɪ ˈrʌbər ˈdʌki/', ph: '(KÉN ÁI BRÍN MÁI RÃ-BER DÃ-KI?)' },
+              { emoji: '👑', en: 'Make a shampoo crown on my head!', pt: 'Faz uma coroa de xampu na minha cabeça!', ipa: '/meɪk ə ʃæmˈpuː kraʊn ɒn maɪ hɛd/', ph: '(MÊIK A SHAM-PÚ CRÁUN ÓN MÁI RÉD!)' },
+              { emoji: '👀', en: "I'll look up so shampoo stays out of my eyes!", pt: 'Vou olhar pra cima pro xampu não cair no olho!', ipa: '/aɪl lʊk ʌp soʊ ʃæmˈpuː steɪz aʊt əv maɪ aɪz/', ph: '(ÁIL LÚK ÃP SÔU SHAM-PÚ S-TÊIZ ÁUT ÓV MÁI ÁIZ!)' },
+              { emoji: '🌧️', en: 'Yay! I love the warm shower!', pt: 'Eba! Eu amo o chuveiro quentinho!', ipa: '/jeɪ aɪ lʌv ðə wɔːrm ˈʃaʊər/', ph: '(IÊI! ÁI LÂV DÃ UÓRM SHÁU-ER!)' },
+              { emoji: '⏳', en: 'Just five more minutes in the shower!', pt: 'Só mais cinco minutinhos no banho!', ipa: '/dʒʌst faɪv mɔːr ˈmɪnɪts ɪn ðə ˈʃaʊər/', ph: '(DJÂST FÁIV MÓR MÍ-NETS IN DÃ SHÁU-ER!)' }
+            ]
+          }
         ]
       },
       {
-        title: '💧 Bloco 3: Torneira, Mãos e Banheiro (13 a 17)',
+        title: '🚽 Bloco 3: Privadinha, Penico e Economizar Água (13 a 16)',
         pairs: [
-          { gEn: 'Turn on the tap.', gPt: 'Abra a torneira.', gIpa: '/tɜːrn ɒn ðə tæp/', gPh: '(TÃRN ÓN DÃ TÉP.)', kEn: 'Water is running!', kPt: 'A água está correndo!', kIpa: '/ˈwɔːtər ɪz ˈrʌnɪŋ/', kPh: '(UÓ-TÃR ÍZ RÃ-NIN!)' },
-          { gEn: 'Turn off the tap.', gPt: 'Feche a torneira.', gIpa: '/tɜːrn ɔːf ðə tæp/', gPh: '(TÃRN ÓF DÃ TÉP.)', kEn: "Let's save water!", kPt: 'Vamos economizar água!', kIpa: '/lɛts seɪv ˈwɔːtər/', kPh: '(LÉTS SÊIV UÓ-TÃR!)' },
-          { gEn: 'Wash your hands.', gPt: 'Lave suas mãos.', gIpa: '/wɒʃ jʊər hændz/', gPh: '(UÓSH IÓR RÉNDS.)', kEn: 'Scrub, scrub, scrub!', kPt: 'Esfrega, esfrega, esfrega!', kIpa: '/skrʌb skrʌb skrʌb/', kPh: '(S-CRÃB, S-CRÃB, S-CRÃB!)' },
-          { gEn: 'Do you need to pee?', gPt: 'Você precisa fazer xixi?', gIpa: '/duː juː niːd tuː piː/', gPh: '(DÚ IÚ NÍD TÚ PÍ?)', kEn: "No, I don't.", kPt: 'Não, não preciso.', kIpa: '/noʊ aɪ doʊnt/', kPh: '(NÔU, ÁI DÔUNT.)' },
-          { gEn: 'Do you need to poop?', gPt: 'Você precisa fazer cocô?', gIpa: '/duː juː niːd tuː puːp/', gPh: '(DÚ IÚ NÍD TÚ PÚP?)', kEn: 'Yes, I think so.', kPt: 'Sim, eu acho que sim.', kIpa: '/jɛs aɪ θɪŋk soʊ/', kPh: '(IÉS, ÁI THÍNK SÔU.)' }
+          {
+            id: 'a2_p13',
+            topic: '13. Precisa Fazer Xixi?',
+            guide: [
+              { emoji: '🚽', en: 'Do you need to pee?', pt: 'Você precisa fazer xixi?', ipa: '/duː juː niːd tuː piː/', ph: '(DÚ IÚ NÍD TÚ PÍ?)' },
+              { emoji: '🪑', en: 'Want to try sitting on the potty?', pt: 'Quer tentar sentar no penico?', ipa: '/wɒnt tuː traɪ ˈsɪtɪŋ ɒn ðə ˈpɒti/', ph: '(UÓNT TÚ TRÁI SÍ-TIN ÓN DÃ PÓ-TI?)' },
+              { emoji: '🏃', en: "Let's go to the bathroom before we play!", pt: 'Vamos ao banheiro antes de brincar!', ipa: '/lɛts ɡoʊ tuː ðə ˈbæθruːm bɪˈfɔːr wiː pleɪ/', ph: '(LÉTS GÔU TÚ DÃ BÉF-RÚM BI-FÓR UÍ PLÊI!)' }
+            ],
+            kid: [
+              { emoji: '🙅', en: "No, I don't need to.", pt: 'Não, não preciso.', ipa: '/noʊ aɪ doʊnt niːd tuː/', ph: '(NÔU, ÁI DÔUNT NÍD TÚ.)' },
+              { emoji: '🏃', en: 'Yes! I need to pee right now!', pt: 'Sim! Preciso fazer xixi agora mesmo!', ipa: '/jɛs aɪ niːd tuː piː raɪt naʊ/', ph: '(IÉS! ÁI NÍD TÚ PÍ RÁIT NÁU!)' },
+              { emoji: '🤔', en: 'Maybe in a little bit.', pt: 'Talvez daqui a pouquinho.', ipa: '/ˈmeɪbi ɪn ə ˈlɪtəl bɪt/', ph: '(MÊI-BI IN A LÍ-TAL BIT.)' },
+              { emoji: '✅', en: 'I already went to the bathroom!', pt: 'Eu já fui ao banheiro!', ipa: '/aɪ ɔːlˈrɛdi wɛnt tuː ðə ˈbæθruːm/', ph: '(ÁI ÓL-RÉ-DI UÊNT TÚ DÃ BÉF-RÚM!)' },
+              { emoji: '🤝', en: 'Yes, come with me, please!', pt: 'Sim, vem comigo, por favor!', ipa: '/jɛs kʌm wɪð miː pliːz/', ph: '(IÉS, CÂM UÍF MÍ, PLÍZ!)' }
+            ]
+          },
+          {
+            id: 'a2_p14',
+            topic: '14. Precisa Fazer Cocô?',
+            guide: [
+              { emoji: '🚽', en: 'Do you need to poop?', pt: 'Você precisa fazer cocô?', ipa: '/duː juː niːd tuː puːp/', ph: '(DÚ IÚ NÍD TÚ PÚP?)' },
+              { emoji: '🫃', en: 'Is your tummy telling you it is potty time?', pt: 'Sua barriguinha está avisando que é hora do banheiro?', ipa: '/ɪz jʊər ˈtʌmi ˈtɛlɪŋ juː ɪt ɪz ˈpɒti taɪm/', ph: '(ÍZ IÓR TÃ-MI TÉ-LIN IÚ IT ÍZ PÓ-TI TÁIM?)' },
+              { emoji: '⏱️', en: 'Take your time on the toilet, okay?', pt: 'Fique tranquilo no seu tempo no banheiro, tá?', ipa: '/teɪk jʊər taɪm ɒn ðə ˈtɔɪlɪt oʊˈkeɪ/', ph: '(TÊIK IÓR TÁIM ÓN DÃ TÓI-LET, OKÊI?)' }
+            ],
+            kid: [
+              { emoji: '👍', en: 'Yes, I think so!', pt: 'Sim, eu acho que sim!', ipa: '/jɛs aɪ θɪŋk soʊ/', ph: '(IÉS, ÁI THÍNK SÔU!)' },
+              { emoji: '🙅', en: 'No, my tummy feels fine!', pt: 'Não, minha barriguinha está tranquila!', ipa: '/noʊ maɪ ˈtʌmi fiːlz faɪn/', ph: '(NÔU, MÁI TÃ-MI FÍLS FÁIN!)' },
+              { emoji: '🚪', en: 'Close the door a little, please!', pt: 'Fecha um pouquinho a porta, por favor!', ipa: '/kloʊz ðə dɔːr ə ˈlɪtəl pliːz/', ph: '(CLÔUZ DÃ DÓR A LÍ-TAL, PLÍZ!)' },
+              { emoji: '🎉', en: "I'm all done! Come help me!", pt: 'Terminei! Vem me ajudar!', ipa: '/aɪm ɔːl dʌn kʌm hɛlp miː/', ph: '(ÁIM ÓL DÂN! CÂM RÉLP MÍ!)' }
+            ]
+          },
+          {
+            id: 'a2_p15',
+            topic: '15. Papel Higiênico e Descarga',
+            guide: [
+              { emoji: '🚽', en: 'Close the lid and flush the toilet!', pt: 'Feche a tampa e dê a descarga!', ipa: '/kloʊz ðə lɪd ænd flʌʃ ðə ˈtɔɪlɪt/', ph: '(CLÔUZ DÃ LÍD ÉND FLÃSH DÃ TÓI-LET!)' },
+              { emoji: '🧻', en: 'Use just a little toilet paper, please.', pt: 'Use só um pouquinho de papel higiênico, por favor.', ipa: '/juːz dʒʌst ə ˈlɪtəl ˈtɔɪlɪt ˈpeɪpər pliːz/', ph: '(IÚZ DJÂST A LÍ-TAL TÓI-LET PÊI-PÃR, PLÍZ.)' },
+              { emoji: '👇', en: 'Press the button to flush!', pt: 'Aperte o botão para dar a descarga!', ipa: '/prɛs ðə ˈbʌtən tuː flʌʃ/', ph: '(PRÉS DÃ BÃ-TON TÚ FLÃSH!)' }
+            ],
+            kid: [
+              { emoji: '👋', en: 'Whoosh! Bye-bye, poop!', pt: 'Vuush! Tchau tchau, cocô!', ipa: '/wuːʃ baɪ baɪ puːp/', ph: '(UÚSH! BÁI BÁI, PÚP!)' },
+              { emoji: '💪', en: 'I can press the flush button myself!', pt: 'Eu consigo apertar a descarga sozinho(a)!', ipa: '/aɪ kæn prɛs ðə flʌʃ ˈbʌtən maɪˈsɛlf/', ph: '(ÁI KÉN PRÉS DÃ FLÃSH BÃ-TON MÁI-SÉLF!)' },
+              { emoji: '🧻', en: 'Oops, we need more toilet paper!', pt: 'Opa, precisamos de mais papel higiênico!', ipa: '/uːps wiː niːd mɔːr ˈtɔɪlɪt ˈpeɪpər/', ph: '(ÚPS, UÍ NÍD MÓR TÓI-LET PÊI-PÃR!)' },
+              { emoji: '🔊', en: 'Wow, the flush is so loud!', pt: 'Uau, a descarga faz um barulhão!', ipa: '/waʊ ðə flʌʃ ɪz soʊ laʊd/', ph: '(UÁU, DÃ FLÃSH ÍZ SÔU LÁUD!)' },
+              { emoji: '🧼', en: 'Now time to wash my hands!', pt: 'Agora hora de lavar as minhas mãos!', ipa: '/naʊ taɪm tuː wɒʃ maɪ hændz/', ph: '(NÁU TÁIM TÚ UÓSH MÁI RÉNDS!)' }
+            ]
+          },
+          {
+            id: 'a2_p16',
+            topic: '16. Abrindo e Fechando a Torneira',
+            guide: [
+              { emoji: '🚿', en: 'Turn off the tap while you scrub!', pt: 'Feche a torneira enquanto esfrega!', ipa: '/tɜːrn ɔːf ðə tæp waɪl juː skrʌb/', ph: '(TÃRN ÓF DÃ TÉP UÁIL IÚ S-CRÃB!)' },
+              { emoji: '💧', en: 'Turn on the faucet just a little bit.', pt: 'Abra a torneira só um pouquinho.', ipa: '/tɜːrn ɒn ðə ˈfɔːsɪt dʒʌst ə ˈlɪtəl bɪt/', ph: '(TÃRN ÓN DÃ FÓ-SET DJÂST A LÍ-TAL BIT.)' },
+              { emoji: '🌍', en: 'Check the tap! Is it closed tight?', pt: 'Confira a torneira! Está bem fechada?', ipa: '/tʃɛk ðə tæp ɪz ɪt kloʊzd taɪt/', ph: '(TCHÉK DÃ TÉP! ÍZ IT CLÔUZD TÁIT?)' }
+            ],
+            kid: [
+              { emoji: '🌍', en: "Let's save water!", pt: 'Vamos economizar água!', ipa: '/lɛts seɪv ˈwɔːtər/', ph: '(LÉTS SÊIV UÓ-TÃR!)' },
+              { emoji: '💧', en: 'Water is running!', pt: 'A água está correndo!', ipa: '/ˈwɔːtər ɪz ˈrʌnɪŋ/', ph: '(UÓ-TÃR ÍZ RÃ-NIN!)' },
+              { emoji: '✅', en: 'Click! I turned it off tight!', pt: 'Clique! Eu fechei bem apertadinho!', ipa: '/klɪk aɪ tɜːrnd ɪt ɔːf taɪt/', ph: '(CLÍK! ÁI TÂRND IT ÓF TÁIT!)' },
+              { emoji: '💦', en: 'Oops! It is still dripping!', pt: 'Opa! Ainda está pingando!', ipa: '/uːps ɪt ɪz stɪl ˈdrɪpɪŋ/', ph: '(ÚPS! ÍT ÍZ STÍL DRÍ-PIN!)' }
+            ]
+          }
         ]
       },
       {
-        title: '✨ Bloco 4: Descarga, Cabelo & Cheirinho Bom (18 a 20)',
+        title: '✨ Bloco 4: Cabelo, Espelho, Organização e Cheirinho Bom (17 a 20)',
         pairs: [
-          { gEn: 'Flush the toilet.', gPt: 'Dê a descarga.', gIpa: '/flʌʃ ðə ˈtɔɪlɪt/', gPh: '(FLÃSH DÃ TÓI-LET.)', kEn: 'Bye bye, poop!', kPt: 'Tchau tchau, cocô!', kIpa: '/baɪ baɪ puːp/', kPh: '(BÁI BÁI, PÚP!)' },
-          { gEn: 'Comb your hair.', gPt: 'Penteie seu cabelo.', gIpa: '/koʊm jʊər hɛər/', gPh: '(CÔUM IÓR RÉAR.)', kEn: 'I look nice!', kPt: 'Eu estou bonito(a)!', kIpa: '/aɪ lʊk naɪs/', kPh: '(ÁI LÚK NÁIS!)' },
-          { gEn: 'You smell so good!', gPt: 'Você cheira tão bem!', gIpa: '/juː smɛl soʊ ɡʊd/', gPh: '(IÚ SMÉL SÔU GÚD!)', kEn: 'Thank you, Mommy!', kPt: 'Obrigado, mamãe!', kIpa: '/θæŋk juː ˈmɒmi/', kPh: '(THÉNK IÚ, MÓ-MI!)' }
+          {
+            id: 'a2_p17',
+            topic: '17. Penteando o Cabelo',
+            guide: [
+              { emoji: '🪮', en: "Let's comb your hair neatly!", pt: 'Vamos pentear seu cabelo bem bonitinho!', ipa: '/lɛts koʊm jʊər hɛər ˈniːtli/', ph: '(LÉTS CÔUM IÓR RÉAR NÍT-LI!)' },
+              { emoji: '💇', en: 'Do you want the comb or the hairbrush?', pt: 'Você quer o pente ou a escova de cabelo?', ipa: '/duː juː wɒnt ðə koʊm ɔːr ðə ˈhɛərbrʌʃ/', ph: '(DÚ IÚ UÓNT DÃ CÔUM ÓR DÃ RÉR-BRÃSH?)' },
+              { emoji: '✨', en: "Let's brush out these little tangles!", pt: 'Vamos tirar esses nozinhos do cabelo!', ipa: '/lɛts brʌʃ aʊt ðiːz ˈlɪtəl ˈtæŋɡəlz/', ph: '(LÉTS BRÃSH ÁUT DÍZ LÍ-TAL TÉN-GOLS!)' }
+            ],
+            kid: [
+              { emoji: '😎', en: 'I look super nice!', pt: 'Eu estou super bonito(a)!', ipa: '/aɪ lʊk ˈsuːpər naɪs/', ph: '(ÁI LÚK SÚ-PER NÁIS!)' },
+              { emoji: '💇', en: 'Use the soft hairbrush, please!', pt: 'Use a escova de cabelo macia, por favor!', ipa: '/juːz ðə sɒft ˈhɛərbrʌʃ pliːz/', ph: '(IÚZ DÃ SÓFT RÉR-BRÃSH, PLÍZ!)' },
+              { emoji: '😖', en: 'Ouch! Go gently on that knot!', pt: 'Ai! Vai devagarinho nesse nó!', ipa: '/aʊtʃ ɡoʊ ˈdʒɛntli ɒn ðæt nɒt/', ph: '(ÁUCH! GÔU DJÊNT-LI ÓN DÉT NÓT!)' },
+              { emoji: '🦁', en: 'Make my hair spiky like a lion!', pt: 'Deixa meu cabelo arrepiado igual um leão!', ipa: '/meɪk maɪ hɛər ˈspaɪki laɪk ə ˈlaɪən/', ph: '(MÊIK MÁI RÉAR S-PÁI-KI LÁIK A LÁI-ON!)' },
+              { emoji: '🙋', en: 'Let me comb the front myself!', pt: 'Deixa eu pentear a frente sozinho(a)!', ipa: '/lɛt miː koʊm ðə frʌnt maɪˈsɛlf/', ph: '(LÉT MÍ CÔUM DÃ FRÂNT MÁI-SÉLF!)' }
+            ]
+          },
+          {
+            id: 'a2_p18',
+            topic: '18. Olhando no Espelho',
+            guide: [
+              { emoji: '🪞', en: 'Look in the mirror!', pt: 'Olhe no espelho!', ipa: '/lʊk ɪn ðə ˈmɪrər/', ph: '(LÚK IN DÃ MÍ-RÃR!)' },
+              { emoji: '😁', en: 'Show the mirror your brightest smile!', pt: 'Mostre ao espelho seu sorriso mais brilhante!', ipa: '/ʃoʊ ðə ˈmɪrər jʊər ˈbraɪtɪst smaɪl/', ph: '(SHÔU DÃ MÍ-RÃR IÓR BRÁI-TEST S-MÁIL!)' },
+              { emoji: '🔍', en: 'Check your face! Any toothpaste left?', pt: 'Olhe seu rosto! Sobrou pasta de dente?', ipa: '/tʃɛk jʊər feɪs ˈɛni ˈtuːθpeɪst lɛft/', ph: '(TCHÉK IÓR FÊIS! É-NI TÚTH-PÊIST LÉFT?)' }
+            ],
+            kid: [
+              { emoji: '✨', en: 'I am clean and shiny!', pt: 'Estou limpo(a) e brilhante!', ipa: '/aɪ æm kliːn ænd ˈʃaɪni/', ph: '(ÁI ÉM CLÍN ÉND SHÁI-NI!)' },
+              { emoji: '🦷', en: 'Whoa, my teeth are sparkling white!', pt: 'Uau, meus dentes estão branquinhos brilhando!', ipa: '/maɪ tiːθ ɑːr ˈspɑːrklɪŋ waɪt/', ph: '(MÁI TÍTH ÁR S-PÁR-KLIN UÁIT!)' },
+              { emoji: '🤪', en: 'Haha! Look at my funny mirror face!', pt: 'Haha! Olha minha careta engraçada no espelho!', ipa: '/lʊk æt maɪ ˈfʌni ˈmɪrər feɪs/', ph: '(LÚK ÉT MÁI FÂ-NI MÍ-RÃR FÊIS!)' },
+              { emoji: '😂', en: 'Oops! There is foam on my nose!', pt: 'Opa! Tem espuma no meu nariz!', ipa: '/uːps ðɛər ɪz foʊm ɒn maɪ noʊz/', ph: '(ÚPS! DÉR ÍZ FÔUM ÓN MÁI NÔUZ!)' },
+              { emoji: '🦸', en: 'I see a clean superhero!', pt: 'Eu vejo um super-herói limpinho!', ipa: '/aɪ siː ə kliːn ˈsuːpərhɪəroʊ/', ph: '(ÁI SÍ A CLÍN SÚ-PER-RÍ-ROU!)' }
+            ]
+          },
+          {
+            id: 'a2_p19',
+            topic: '19. Guardando Tudo no Lugar',
+            guide: [
+              { emoji: '🥤', en: 'Put your toothbrush away, please.', pt: 'Guarde a sua escova de dentes, por favor.', ipa: '/pʊt jʊər ˈtuːθbrʌʃ əˈweɪ pliːz/', ph: '(PUT IÓR TÚTH-BRÃSH A-UÊI, PLÍZ.)' },
+              { emoji: '🧺', en: 'Hang up your towel on the hook!', pt: 'Pendure a sua toalha no gancho!', ipa: '/hæŋ ʌp jʊər ˈtaʊəl ɒn ðə hʊk/', ph: '(RÉNG ÃP IÓR TÁ-UÃL ÓN DÃ RÚK!)' },
+              { emoji: '🧪', en: 'Put the cap back on the toothpaste!', pt: 'Coloque a tampinha de volta na pasta!', ipa: '/pʊt ðə kæp bæk ɒn ðə ˈtuːθpeɪst/', ph: '(PUT DÃ KÉP BÉK ÓN DÃ TÚTH-PÊIST!)' }
+            ],
+            kid: [
+              { emoji: '🥤', en: 'Okay, I put it in the cup!', pt: 'Ok, coloquei no copo!', ipa: '/oʊˈkeɪ aɪ pʊt ɪt ɪn ðə kʌp/', ph: '(OKÊI, ÁI PUT IT IN DÃ CÃP!)' },
+              { emoji: '🧺', en: 'Look! My towel is hanging nicely!', pt: 'Olhe! Minha toalha está bem penduradinha!', ipa: '/lʊk maɪ ˈtaʊəl ɪz ˈhæŋɪŋ ˈnaɪsli/', ph: '(LÚK! MÁI TÁ-UÃL ÍZ RÉN-GUIN NÁIS-LI!)' },
+              { emoji: '🧪', en: 'Click! I closed the toothpaste cap!', pt: 'Clique! Fechei a tampa da pasta!', ipa: '/klɪk aɪ kloʊzd ðə ˈtuːθpeɪst kæp/', ph: '(CLÍK! ÁI CLÔUZD DÃ TÚTH-PÊIST KÉP!)' },
+              { emoji: '🧼', en: 'The soap is back in its dish!', pt: 'O sabonete voltou para a saboneteira!', ipa: '/ðə soʊp ɪz bæk ɪn ɪts dɪʃ/', ph: '(DÃ SÔUP ÍZ BÉK IN ÍTS DÍSH!)' },
+              { emoji: '✨', en: 'The bathroom is super tidy!', pt: 'O banheiro está super arrumado!', ipa: '/ðə ˈbæθruːm ɪz ˈsuːpər ˈtaɪdi/', ph: '(DÃ BÉF-RÚM ÍZ SÚ-PER TÁI-DI!)' }
+            ]
+          },
+          {
+            id: 'a2_p20',
+            topic: '20. Cheirinho Bom & Missão Cumprida!',
+            guide: [
+              { emoji: '🌸', en: 'Mmm! You smell so good!', pt: 'Mmm! Você cheira tão bem!', ipa: '/juː smɛl soʊ ɡʊd/', ph: '(IÚ SMÉL SÔU GÚD!)' },
+              { emoji: '🏆', en: 'Great job! You are fresh and sparkling!', pt: 'Ótimo trabalho! Você está fresquinho e brilhando!', ipa: '/ɡreɪt dʒɒb juː ɑːr frɛʃ ænd ˈspɑːrklɪŋ/', ph: '(GRÊIT DJÓB! IÚ ÁR FRÉSH ÉND S-PÁR-KLIN!)' },
+              { emoji: '🤗', en: 'Come here for a fresh, clean hug!', pt: 'Vem cá dar um abraço bem cheiroso!', ipa: '/kʌm hɪər fɔːr ə frɛʃ kliːn hʌɡ/', ph: '(CÂM RÍR FÓR A FRÉSH, CLÍN RÂG!)' }
+            ],
+            kid: [
+              { emoji: '👩', en: 'Thank you, Mommy!', pt: 'Obrigado(a), mamãe!', ipa: '/θæŋk juː ˈmɒmi/', ph: '(THÉNK IÚ, MÓ-MI!)' },
+              { emoji: '👨', en: 'Thank you, Daddy!', pt: 'Obrigado(a), papai!', ipa: '/θæŋk juː ˈdædi/', ph: '(THÉNK IÚ, DÉ-DI!)' },
+              { emoji: '🌸', en: 'Smell my clean hair!', pt: 'Cheira o meu cabelo limpinho!', ipa: '/smɛl maɪ kliːn hɛər/', ph: '(SMÉL MÁI CLÍN RÉAR!)' },
+              { emoji: '😁', en: 'Smell my minty fresh breath!', pt: 'Sente meu hálito fresquinho de menta!', ipa: '/smɛl maɪ ˈmɪnti frɛʃ brɛθ/', ph: '(SMÉL MÁI MÍN-TI FRÉSH BRÉF!)' },
+              { emoji: '🚀', en: "Now I'm ready for an awesome day!", pt: 'Agora estou pronto(a) para um dia incrível!', ipa: '/naʊ aɪm ˈrɛdi fɔːr æn ˈɔːsəm deɪ/', ph: '(NÁU ÁIM RÉ-DI FÓR ÉN Ó-SÂM DÊI!)' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    /* -----------------------------------------------------------------------
+       SESSÃO 3: 4 DIÁLOGOS TOTALMENTE INÉDITOS (ZERO REPETIÇÃO COM A SESSÃO 2!)
+       Cada turno possui seu botão único com flechinha (▾) e de 3 a 6 variações.
+    ----------------------------------------------------------------------- */
+    const DIALOGUES_DATA = [
+      {
+        id: 'a2_d1',
+        title: '🦸 Diálogo 1: Missão Secreta contra os Bichinhos de Açúcar!',
+        themeBg: 'bg-sky-50/70',
+        themeBorder: 'border-sky-200',
+        titleColor: 'text-sky-800',
+        btnBg: 'bg-sky-600 hover:bg-sky-700',
+        turns: [
+          {
+            role: 'guide',
+            speaker: '👨 Papai / Mamãe',
+            options: [
+              { emoji: '🚨', en: 'Alert, superhero! The sugar bugs are planning a party!', pt: 'Alerta, super-herói! Os bichinhos de açúcar estão planejando uma festa!', ipa: '/əˈlɜːrt ˈsuːpərhɪəroʊ ðə ˈʃʊɡər bʌɡz ɑːr ˈplænɪŋ ə ˈpɑːrti/', ph: '(A-LÂRT, SÚ-PER-RÍ-ROU! DÃ SHÚ-GUER BÃGS ÁR PLÉ-NIN A PÁR-TI!)' },
+              { emoji: '🕵️', en: 'Psst! I heard tiny sugar bugs hiding in your mouth!', pt: 'Psiu! Ouvi bichinhos de açúcar se escondendo na sua boca!', ipa: '/aɪ hɜːrd ˈtaɪni ˈʃʊɡər bʌɡz ˈhaɪdɪŋ ɪn jʊər maʊθ/', ph: '(ÁI RÂRD TÁI-NI SHÚ-GUER BÃGS RÁI-DIN IN IÓR MÁUTH!)' },
+              { emoji: '⚡', en: 'Emergency! Your teeth need a rescue team right now!', pt: 'Emergência! Seus dentes precisam de um resgate agora mesmo!', ipa: '/ɪˈmɜːrdʒənsi jʊər tiːθ niːd ə ˈrɛskjuː tiːm raɪt naʊ/', ph: '(I-MÂR-DJEN-SI! IÓR TÍTH NÍD A RÉS-KIU TÍM RÁIT NÁU!)' }
+            ]
+          },
+          {
+            role: 'kid',
+            speaker: '🧒 Super-Herói (Criança)',
+            options: [
+              { emoji: '🚫', en: "No way! Sugar bugs can't stay on my teeth!", pt: 'De jeito nenhum! Bichinhos não podem ficar nos meus dentes!', ipa: '/noʊ weɪ ˈʃʊɡər bʌɡz kænt steɪ ɒn maɪ tiːθ/', ph: '(NÔU UÊI! SHÚ-GUER BÃGS KÉNT S-TÊI ÓN MÁI TÍTH!)' },
+              { emoji: '😴', en: "I didn't want to brush... okay, let's catch them!", pt: 'Eu não queria escovar... tá bom, vamos pegar eles!', ipa: '/aɪ ˈdɪdənt wɒnt tuː brʌʃ oʊˈkeɪ lɛts kætʃ ðɛm/', ph: '(ÁI DÍ-DENT UÓNT TÚ BRÃSH... OKÊI, LÉTS KÉTCH DÉM!)' },
+              { emoji: '🔎', en: 'Where are they hiding? On the top or bottom?', pt: 'Onde eles estão escondidos? Em cima ou embaixo?', ipa: '/wɛər ɑːr ðeɪ ˈhaɪdɪŋ ɒn ðə tɒp ɔːr ˈbɒtəm/', ph: '(UÉR ÁR DÊI RÁI-DIN? ÓN DÃ TÓP ÓR BÓ-TOM?)' },
+              { emoji: '🦸', en: 'Captain Toothbrush to the rescue! Zoom!', pt: 'Capitão Escova de Dentes ao resgate! Zuum!', ipa: '/ˈkæptɪn ˈtuːθbrʌʃ tuː ðə ˈrɛskjuː zuːm/', ph: '(KÉP-TEN TÚTH-BRÃSH TÚ DÃ RÉS-KIU! ZÚM!)' },
+              { emoji: '🫧', en: 'I will blast them with mega toothpaste foam!', pt: 'Vou espantar eles com mega espuma de pasta!', ipa: '/aɪ wɪl blæst ðɛm wɪð ˈmɛɡə ˈtuːθpeɪst foʊm/', ph: '(ÁI UÍL BLÉST DÉM UÍF MÉ-GA TÚTH-PÊIST FÔUM!)' }
+            ]
+          },
+          {
+            role: 'guide',
+            speaker: '👨 Papai / Mamãe',
+            options: [
+              { emoji: '👾', en: 'Look! They are shouting: "Oh no, too much foam!"', pt: 'Olhe! Eles estão gritando: "Ah não, muita espuma!"', ipa: '/lʊk ðeɪ ɑːr ˈʃaʊtɪŋ oʊ noʊ tuː mʌtʃ foʊm/', ph: '(LÚK! DÊI ÁR SHÁU-TIN: ÔU NÔU, TÚ MÂTCH FÔUM!)' },
+              { emoji: '🏆', en: 'Boom! Mission complete! Every tooth is protected!', pt: 'Bum! Missão cumprida! Cada dentinho está protegido!', ipa: '/buːm ˈmɪʃən kəmˈpliːt ˈɛvri tuːθ ɪz prəˈtɛktɪd/', ph: '(BÚM! MÍ-SHON COM-PLÍT! ÉV-RI TÚTH ÍZ PRO-TÉK-TED!)' },
+              { emoji: '🙌', en: 'High five, hero! The sugar bugs ran away!', pt: 'Toca aqui, herói! Os bichinhos saíram correndo!', ipa: '/haɪ faɪv ˈhɪəroʊ ðə ˈʃʊɡər bʌɡz ræn əˈweɪ/', ph: '(RÁI FÁIV, RÍ-ROU! DÃ SHÚ-GUER BÃGS RÉN A-UÊI!)' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'a2_d2',
+        title: '🫧 Diálogo 2: A Fábrica Maluca de Bolhas e Espuma!',
+        themeBg: 'bg-cyan-50/70',
+        themeBorder: 'border-cyan-200',
+        titleColor: 'text-cyan-800',
+        btnBg: 'bg-cyan-600 hover:bg-cyan-700',
+        turns: [
+          {
+            role: 'kid',
+            speaker: '🧒 Criança',
+            options: [
+              { emoji: '🫧', en: 'Look! I blew a giant rainbow bubble!', pt: 'Olhe! Eu soprei uma bolha arco-íris gigante!', ipa: '/lʊk aɪ bluː ə ˈdʒaɪənt ˈreɪnboʊ ˈbʌbəl/', ph: '(LÚK! ÁI BLÚ A DJÁI-ANT RÊIN-BOU BÃ-BOL!)' },
+              { emoji: '🎅', en: 'Haha! Give me a big bubble beard like Santa!', pt: 'Haha! Faz uma barba gigante de espuma igual do Papai Noel!', ipa: '/ɡɪv miː ə bɪɡ ˈbʌbəl bɪərd laɪk ˈsæntə/', ph: '(GUÍV MÍ A BÍG BÃ-BOL BÍRD LÁIK SÉN-TA!)' },
+              { emoji: '🦄', en: 'Can we make unicorn horns with the shampoo?', pt: 'Podemos fazer chifre de unicórnio com o xampu?', ipa: '/kæn wiː meɪk ˈjuːnɪkɔːrn hɔːrnz wɪð ðə ʃæmˈpuː/', ph: '(KÉN UÍ MÊIK IÚ-NI-CÓRN RÓRNS UÍF DÃ SHAM-PÚ?)' },
+              { emoji: '☁️', en: 'My arms are covered in soft bubble clouds!', pt: 'Meus braços estão cobertos de nuvens de espuma!', ipa: '/maɪ ɑːrmz ɑːr ˈkʌvərd ɪn sɒft ˈbʌbəl klaʊdz/', ph: '(MÁI ÁRMS ÁR CÃ-VERD IN SÓFT BÃ-BOL CLÁUDS!)' }
+            ]
+          },
+          {
+            role: 'guide',
+            speaker: '👩 Mamãe / Papai',
+            options: [
+              { emoji: '😂', en: 'Hahaha! You look like a silly bubble monster!', pt: 'Hahaha! Você parece um monstrinho bobo de bolhas!', ipa: '/juː lʊk laɪk ə ˈsɪli ˈbʌbəl ˈmɒnstər/', ph: '(IÚ LÚK LÁIK A SÍ-LI BÃ-BOL MÓNS-TER!)' },
+              { emoji: '🫧', en: 'Pop, pop, pop! Watch the bubbles float up!', pt: 'Ploc, ploc, ploc! Veja as bolhas subindo!', ipa: '/pɒp pɒp pɒp wɒtʃ ðə ˈbʌbəlz floʊt ʌp/', ph: '(PÓP, PÓP, PÓP! UÓTCH DÃ BÃ-BOLS FLÔUT ÃP!)' },
+              { emoji: '👀', en: 'So cool! Just keep the bubbles away from your eyes!', pt: 'Muito legal! Só mantenha as bolhas longe dos olhos!', ipa: '/soʊ kuːl dʒʌst kiːp ðə ˈbʌbəlz əˈweɪ frɒm jʊər aɪz/', ph: '(SÔU CÚL! DJÂST KÍP DÃ BÃ-BOLS A-UÊI FRÓM IÓR ÁIZ!)' }
+            ]
+          },
+          {
+            role: 'kid',
+            speaker: '🧒 Criança',
+            options: [
+              { emoji: '🫧', en: 'Pop! I caught one on my finger!', pt: 'Ploc! Eu peguei uma no meu dedinho!', ipa: '/pɒp aɪ kɔːt wʌn ɒn maɪ ˈfɪŋɡər/', ph: '(PÓP! ÁI CÓT UÂN ÓN MÁI FÍN-GUER!)' },
+              { emoji: '💧', en: 'Now rinse away the bubble beard! Splash!', pt: 'Agora enxágua a barba de espuma! Tchibum!', ipa: '/naʊ rɪns əˈweɪ ðə ˈbʌbəl bɪərd splæʃ/', ph: '(NÁU RINS A-UÊI DÃ BÃ-BOL BÍRD! S-PLÉSH!)' },
+              { emoji: '🧼', en: 'Bath time is my favorite time of day!', pt: 'A hora do banho é a minha hora favorita do dia!', ipa: '/bæθ taɪm ɪz maɪ ˈfeɪvərɪt taɪm əv deɪ/', ph: '(BÉF TÁIM ÍZ MÁI FÊI-VO-RET TÁIM ÓV DÊI!)' },
+              { emoji: '🦆', en: 'Even my rubber ducky has bubbles on its head!', pt: 'Até o meu patinho tem bolhas na cabeça!', ipa: '/ˈiːvən maɪ ˈrʌbər ˈdʌki hæz ˈbʌbəlz ɒn ɪts hɛd/', ph: '(Í-VEN MÁI RÃ-BER DÃ-KI RÉZ BÃ-BOLS ÓN ÍTS RÉD!)' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'a2_d3',
+        title: '🪞 Diálogo 3: O Show do Cabelo Maluco no Espelho!',
+        themeBg: 'bg-indigo-50/70',
+        themeBorder: 'border-indigo-200',
+        titleColor: 'text-indigo-800',
+        btnBg: 'bg-indigo-600 hover:bg-indigo-700',
+        turns: [
+          {
+            role: 'guide',
+            speaker: '👩 Mamãe / Papai',
+            options: [
+              { emoji: '🪞', en: 'Who is that funny kid in the mirror with wet hair?', pt: 'Quem é essa criança engraçada no espelho de cabelo molhado?', ipa: '/huː ɪz ðæt ˈfʌni kɪd ɪn ðə ˈmɪrər wɪð wɛt hɛər/', ph: '(RÚ ÍZ DÉT FÂ-NI KÍD IN DÃ MÍ-RÃR UÍF UÉT RÉAR?)' },
+              { emoji: '💇', en: 'What crazy hairstyle should we try right now?', pt: 'Qual penteado maluco vamos testar agora?', ipa: '/wɒt ˈkreɪzi ˈhɛərstaɪl ʃʊd wiː traɪ raɪt naʊ/', ph: '(UÓT CRÊI-ZI RÉR-S-TÁIL CHÚD UÍ TRÁI RÁIT NÁU?)' },
+              { emoji: '👂', en: 'Let me check behind your ears... squeaky clean!', pt: 'Deixa eu conferir atrás das orelhas... limpíssimo!', ipa: '/lɛt miː tʃɛk bɪˈhaɪnd jʊər ɪərz ˈskwiːki kliːn/', ph: '(LÉT MÍ TCHÉK BI-RÁIND IÓR ÍRS... S-KUÍ-KI CLÍN!)' }
+            ]
+          },
+          {
+            role: 'kid',
+            speaker: '🧒 Criança',
+            options: [
+              { emoji: '🎸', en: 'I have rockstar hair! Look at the spikes!', pt: 'Estou com cabelo de astro do rock! Olha os espetos!', ipa: '/aɪ hæv ˈrɒkstɑːr hɛər lʊk æt ðə spaɪks/', ph: '(ÁI RÉV RÓK-S-TÁR RÉAR! LÚK ÉT DÃ S-PÁIKS!)' },
+              { emoji: '👑', en: 'Make me look like a royal prince or princess!', pt: 'Me deixa parecendo um príncipe ou princesa!', ipa: '/meɪk miː lʊk laɪk ə ˈrɔɪəl prɪns ɔːr ˈprɪnsɛs/', ph: '(MÊIK MÍ LÚK LÁIK A RÓI-AL PRÍNS ÓR PRÍN-SÉS!)' },
+              { emoji: '🦁', en: 'Roar! My fluffy hair looks like a lion mane!', pt: 'Uaar! Meu cabelo fofo parece uma juba de leão!', ipa: '/rɔːr maɪ ˈflʌfi hɛər lʊks laɪk ə ˈlaɪən meɪn/', ph: '(RÓR! MÁI FLÃ-FI RÉAR LÚKS LÁIK A LÁI-ON MÊIN!)' },
+              { emoji: '😜', en: 'Watch! I can wiggle my nose in the mirror!', pt: 'Olhe! Consigo mexer o nariz no espelho!', ipa: '/wɒtʃ aɪ kæn ˈwɪɡəl maɪ noʊz ɪn ðə ˈmɪrər/', ph: '(UÓTCH! ÁI KÉN UÍ-GOL MÁI NÔUZ IN DÃ MÍ-RÃR!)' },
+              { emoji: '✨', en: 'Wait, dry my hair with the towel a bit more!', pt: 'Espera, seca meu cabelo um pouco mais com a toalha!', ipa: '/weɪt draɪ maɪ hɛər wɪð ðə ˈtaʊəl ə bɪt mɔːr/', ph: '(UÊIT, DRÁI MÁI RÉAR UÍF DÃ TÁ-UÃL A BIT MÓR!)' }
+            ]
+          },
+          {
+            role: 'guide',
+            speaker: '👩 Mamãe / Papai',
+            options: [
+              { emoji: '📸', en: 'Strike a pose! That look deserves a photo!', pt: 'Faz pose! Esse visual merece uma foto!', ipa: '/straɪk ə poʊz ðæt lʊk dɪˈzɜːrvz ə ˈfoʊtoʊ/', ph: '(S-TRÁIK A PÔUZ! DÉT LÚK DI-ZÂRVS A FÔU-TOU!)' },
+              { emoji: '🌟', en: 'Ten out of ten! Best hairstyle in town!', pt: 'Nota dez! O melhor penteado da cidade!', ipa: '/tɛn aʊt əv tɛn bɛst ˈhɛərstaɪl ɪn taʊn/', ph: '(TÊN ÁUT ÓV TÊN! BÉST RÉR-S-TÁIL IN TÁUN!)' },
+              { emoji: '😄', en: 'Haha, you make bathroom time so much fun!', pt: 'Haha, você deixa a hora do banheiro tão divertida!', ipa: '/juː meɪk ˈbæθruːm taɪm soʊ mʌtʃ fʌn/', ph: '(IÚ MÊIK BÉF-RÚM TÁIM SÔU MÂTCH FÂN!)' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'a2_d4',
+        title: '🌍 Diálogo 4: Guardião da Água & Detetive da Pia!',
+        themeBg: 'bg-emerald-50/70',
+        themeBorder: 'border-emerald-200',
+        titleColor: 'text-emerald-800',
+        btnBg: 'bg-emerald-600 hover:bg-emerald-700',
+        turns: [
+          {
+            role: 'guide',
+            speaker: '👨 Papai / Mamãe',
+            options: [
+              { emoji: '🌍', en: 'Eco-hero check! Did we leave any water dripping?', pt: 'Checagem de eco-herói! Deixamos alguma água pingando?', ipa: '/ˈiːkoʊ ˈhɪəroʊ tʃɛk dɪd wiː liːv ˈɛni ˈwɔːtər ˈdrɪpɪŋ/', ph: '(Í-KOU RÍ-ROU TCHÉK! DID UÍ LÍV É-NI UÓ-TÃR DRÍ-PIN?)' },
+              { emoji: '🔎', en: 'Before we leave, let us inspect the sink!', pt: 'Antes de sair, vamos inspecionar a pia!', ipa: '/bɪˈfɔːr wiː liːv lɛt ʌs ɪnˈspɛkt ðə sɪŋk/', ph: '(BI-FÓR UÍ LÍV, LÉT ÃS IN-S-PÉKT DÃ SÍNK!)' },
+              { emoji: '✅', en: 'Ready for the 3-second bathroom mission check?', pt: 'Pronto para a checagem de 3 segundos do banheiro?', ipa: '/ˈrɛdi fɔːr ðə θriː ˈsɛkənd ˈbæθruːm ˈmɪʃən tʃɛk/', ph: '(RÉ-DI FÓR DÃ THRÍ SÉ-COND BÉF-RÚM MÍ-SHON TCHÉK?)' }
+            ]
+          },
+          {
+            role: 'kid',
+            speaker: '🧒 Eco-Herói (Criança)',
+            options: [
+              { emoji: '💧', en: 'Drip, drip! I hear the faucet—I will close it!', pt: 'Plim, plim! Ouvi a torneira—eu vou fechar!', ipa: '/drɪp drɪp aɪ hɪər ðə ˈfɔːsɪt aɪ wɪl kloʊz ɪt/', ph: '(DRÍP, DRÍP! ÁI RÍR DÃ FÓ-SET—ÁI UÍL CLÔUZ IT!)' },
+              { emoji: '🧻', en: 'I wiped the water splashes off the sink!', pt: 'Eu enxuguei os respingos de água da pia!', ipa: '/aɪ waɪpt ðə ˈwɔːtər ˈsplæʃɪz ɔːf ðə sɪŋk/', ph: '(ÁI UÁIPT DÃ UÓ-TÃR S-PLÉ-SHES ÓF DÃ SÍNK!)' },
+              { emoji: '💡', en: "Don't forget! I will turn off the bathroom light!", pt: 'Não esqueça! Eu vou apagar a luz do banheiro!', ipa: '/doʊnt fərˈɡɛt aɪ wɪl tɜːrn ɔːf ðə ˈbæθruːm laɪt/', ph: '(DÔUNT FOR-GUÉT! ÁI UÍL TÂRN ÓF DÃ BÉF-RÚM LÁIT!)' },
+              { emoji: '🧼', en: 'Soap in place, tap closed, towel hung up!', pt: 'Sabonete no lugar, torneira fechada, toalha pendurada!', ipa: '/soʊp ɪn pleɪs tæp kloʊzd ˈtaʊəl hʌŋ ʌp/', ph: '(SÔUP IN PLÊIS, TÉP CLÔUZD, TÁ-UÃL RÃNG ÃP!)' }
+            ]
+          },
+          {
+            role: 'guide',
+            speaker: '👨 Papai / Mamãe',
+            options: [
+              { emoji: '🌎', en: 'Planet Earth says: "Thank you, little water guardian!"', pt: 'O Planeta Terra diz: "Obrigado, pequeno guardião da água!"', ipa: '/ˈplænɪt ɜːrθ sɛz θæŋk juː ˈlɪtəl ˈwɔːtər ˈɡɑːrdiən/', ph: '(PLÉ-NET ÂRF SÉZ: THÉNK IÚ, LÍ-TAL UÓ-TÃR GÁR-DI-AN!)' },
+              { emoji: '⭐', en: 'You earned a gold star for taking care of our home!', pt: 'Você ganhou uma estrela dourada por cuidar da nossa casa!', ipa: '/juː ɜːrnd ə ɡoʊld stɑːr fɔːr ˈteɪkɪŋ kɛər əv ˈaʊər hoʊm/', ph: '(IÚ ÂRND A GÔULD S-TÁR FÓR TÊI-KIN KÉR ÓV ÁU-ER RÔUM!)' },
+              { emoji: '🎉', en: 'Super responsible! Now let us go have fun!', pt: 'Super responsável! Agora vamos nos divertir!', ipa: '/ˈsuːpər rɪˈspɒnsəbəl naʊ lɛt ʌs ɡoʊ hæv fʌn/', ph: '(SÚ-PER RI-S-PÓN-SA-BOL! NÁU LÉT ÃS GÔU RÉV FÂN!)' }
+            ]
+          }
         ]
       }
     ];
@@ -1466,7 +1869,7 @@
 
     const BOARD_CONFIGS = [
       { id: 'board-1', title: 'Lousa 1 — Vocabulário do Banheiro', guides: ['Toothbrush', 'Toothpaste', 'Soap', 'Water', 'Towel', 'Sink', 'Mirror', 'Bubbles', 'Teeth', 'Hands'] },
-      { id: 'board-2', title: 'Lousa 2 — Frases de Ação', guides: ['Brush your teeth!', 'Wash your face!', 'Wash your hands!', 'Rinse your mouth!', 'Save water!', 'I am clean!'] },
+      { id: 'board-2', title: 'Lousa 2 — Frases & Água', guides: ['Brush your teeth!', 'Wash your face!', 'The water is warm!', 'Save water!', 'I am clean!'] },
       { id: 'board-3', title: 'Lousa 3 — Som Mágico do TH', guides: ['Tooth', 'Teeth', 'Mouth', 'Toothbrush', 'Toothpaste', 'Thank you!'] },
       { id: 'board-4', title: 'Lousa 4 — Herói vs Monstrinho da Cárie', guides: ['No sugar bugs!', 'Too much foam!', 'Shiny teeth!', 'Scrub, scrub!'] },
       { id: 'board-5', title: 'Lousa 5 — Desenho da Historinha', guides: ['Bubble Adventure!', 'Clean and shiny!', 'I smell so good!', 'Mia is clean!'] }
@@ -1483,7 +1886,7 @@
       { id: 'diamond', pt: 'Losango', en: 'Diamond', svg: c => `<svg viewBox="0 0 64 64" class="w-full h-full"><polygon points="32,5 58,32 32,59 6,32" fill="${c}" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>` }
     ];
 
-    const QUICK_MAGNET_WORDS = ['Toothbrush', 'Toothpaste', 'Soap', 'Water', 'Towel', 'Bubbles', 'Mirror', 'Teeth', 'Mouth', 'Hands', 'Face', 'Brush', 'Wash', 'Clean', 'Shiny'];
+    const QUICK_MAGNET_WORDS = ['Toothbrush', 'Toothpaste', 'Soap', 'Water', 'Warm', 'Cold', 'Towel', 'Bubbles', 'Mirror', 'Teeth', 'Mouth', 'Hands', 'Face', 'Clean', 'Shiny'];
     const ALPHABET_CHARS = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'Á', 'É', 'Í', 'Ó', 'Ú', 'Ã', 'Õ', 'Ç'];
 
     /* =======================================================================
@@ -1501,6 +1904,10 @@
     let storyShowTranslations = true;
     let storyImageDataUrl = '';
     let storyImageCaption = '';
+
+    // Armazena a opção escolhida em cada balão dinâmico
+    let selectedVariants = {};
+    let openVariantDrawerId = null;
 
     // Estado das Lousas
     let activeBoardId = 'board-1';
@@ -1742,11 +2149,211 @@
     }
 
     function updateStarUI() {
-      document.getElementById('star-count').textContent = earnedStarsSet.size;
+      const count = earnedStarsSet.size;
+      document.getElementById('star-count').textContent = count;
+      const navStar = document.getElementById('nav-star-count');
+      if (navStar) navStar.textContent = count;
     }
 
     /* =======================================================================
-       3. RENDERIZAÇÃO DO CONTEÚDO (VOCAB, FRASES, HISTÓRIA)
+       3. SISTEMA UNIFICADO DE BALÕES COM FLECHINHA SELETORA (▾)
+          Aplica-se a todas as 20 situações (Sessão 2) e aos 4 diálogos (Sessão 3)
+    ======================================================================= */
+    const SLOT_REGISTRY = {};
+
+    function registerSlot(slotKey, meta) {
+      SLOT_REGISTRY[slotKey] = meta;
+    }
+
+    function getVariantIndex(slotKey, maxLen) {
+      const saved = selectedVariants[slotKey];
+      if (typeof saved === 'number' && saved >= 0 && saved < maxLen) return saved;
+      return 0;
+    }
+
+    function buildInteractiveBubbleHTML({ slotKey, role, speakerLabel, options, extraClass = '' }) {
+      const idx = getVariantIndex(slotKey, options.length);
+      const active = options[idx];
+      const isGuide = role === 'guide';
+
+      const cardBg = isGuide ? 'bg-sky-50 border-sky-400' : 'bg-emerald-50 border-emerald-400';
+      const labelColor = isGuide ? 'text-sky-700' : 'text-emerald-700';
+      const btnStyle = isGuide
+        ? 'bg-sky-100/90 hover:bg-sky-200/80 text-sky-800 border-sky-200'
+        : 'bg-emerald-100/90 hover:bg-emerald-200/80 text-emerald-800 border-emerald-200';
+      const activeRowStyle = isGuide
+        ? 'bg-sky-500 text-white border-sky-600'
+        : 'bg-emerald-500 text-white border-emerald-600';
+      const idleRowStyle = isGuide
+        ? 'bg-white hover:bg-sky-50 text-slate-800 border-sky-200'
+        : 'bg-white hover:bg-emerald-50 text-slate-800 border-emerald-200';
+
+      const selectorText = isGuide
+        ? `Escolher outra pergunta (${options.length} formas)`
+        : `Escolher resposta da criança (${options.length} opções)`;
+
+      return `
+        <div id="bubble-${slotKey}" class="rounded-2xl border-l-4 ${cardBg} p-3 flex flex-col justify-between gap-2.5 shadow-sm transition ${extraClass}">
+          <!-- Fala atualmente selecionada -->
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-[11px] font-extrabold uppercase ${labelColor} flex items-center gap-1.5">
+                <span>${speakerLabel}</span>
+                <span class="opacity-70 font-bold">• Opção ${idx + 1}/${options.length}</span>
+              </div>
+              <div class="font-extrabold text-slate-800 text-base leading-snug mt-0.5">
+                <span class="mr-1">${active.emoji}</span>${active.en}
+              </div>
+              <div class="text-xs text-slate-600 italic mt-0.5">(${active.pt})</div>
+              <div class="text-[11px] font-mono text-purple-700 mt-1 break-words">
+                ${active.ipa} <span class="font-sans text-emerald-700 font-bold ml-1">${active.ph}</span>
+              </div>
+            </div>
+            <div class="no-print flex flex-col gap-1 shrink-0">
+              <button type="button" onclick="speakSlot('${slotKey}', false)" title="Ouvir normal"
+                class="bg-emerald-500 hover:bg-emerald-600 text-white text-xs px-2.5 py-1.5 rounded-full font-bold active:scale-95 transition">▶️</button>
+              <button type="button" onclick="speakSlot('${slotKey}', true)" title="Ouvir bem devagar"
+                class="bg-amber-400 hover:bg-amber-500 text-white text-xs px-2.5 py-1.5 rounded-full font-bold active:scale-95 transition">🐢</button>
+            </div>
+          </div>
+
+          <!-- Botão único com flechinha (▾) logo embaixo -->
+          <div class="variant-selector-wrap no-print relative">
+            <button type="button"
+              id="vbtn-${slotKey}"
+              aria-expanded="false"
+              onclick="toggleVariantDrawer('${slotKey}')"
+              class="variant-btn w-full border ${btnStyle} rounded-xl px-3 py-1.5 text-xs font-extrabold flex items-center justify-between gap-2 active:scale-[0.99] transition">
+              <span class="truncate">🔄 ${selectorText}</span>
+              <span class="variant-chevron text-sm leading-none shrink-0">▾</span>
+            </button>
+
+            <!-- Lista de opções aberta ao clicar na flechinha -->
+            <div id="vdrawer-${slotKey}" class="variant-drawer hidden mt-2 space-y-1.5 bg-white/95 p-2 rounded-xl border border-slate-200 shadow-md">
+              ${options.map((opt, oIdx) => {
+                const isSel = oIdx === idx;
+                return `
+                  <button type="button"
+                    onclick="chooseVariant('${slotKey}', ${oIdx})"
+                    class="w-full text-left px-2.5 py-2 rounded-xl border text-xs transition flex items-start justify-between gap-2 active:scale-[0.99] ${isSel ? activeRowStyle : idleRowStyle}">
+                    <div>
+                      <div class="font-extrabold leading-snug"><span class="mr-1">${opt.emoji}</span>${opt.en}</div>
+                      <div class="${isSel ? 'text-white/90' : 'text-slate-500'} italic text-[11px]">${opt.pt}</div>
+                    </div>
+                    <span class="shrink-0 font-extrabold text-sm">${isSel ? '✓' : '🔊'}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function speakSlot(slotKey, slow = false) {
+      const meta = SLOT_REGISTRY[slotKey];
+      if (!meta) return;
+      const idx = getVariantIndex(slotKey, meta.options.length);
+      playSfx('click');
+      speakText(meta.options[idx].en, 'en-US', slow);
+    }
+
+    function closeOpenVariantDrawer() {
+      if (!openVariantDrawerId) return;
+      const prevDrawer = document.getElementById('vdrawer-' + openVariantDrawerId);
+      const prevBtn = document.getElementById('vbtn-' + openVariantDrawerId);
+      if (prevDrawer) prevDrawer.classList.add('hidden');
+      if (prevBtn) prevBtn.setAttribute('aria-expanded', 'false');
+      openVariantDrawerId = null;
+    }
+
+    function toggleVariantDrawer(slotKey) {
+      playSfx('click');
+      const drawer = document.getElementById('vdrawer-' + slotKey);
+      const btn = document.getElementById('vbtn-' + slotKey);
+      if (!drawer || !btn) return;
+
+      const willOpen = drawer.classList.contains('hidden');
+      if (openVariantDrawerId && openVariantDrawerId !== slotKey) {
+        closeOpenVariantDrawer();
+      }
+
+      drawer.classList.toggle('hidden', !willOpen);
+      btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      openVariantDrawerId = willOpen ? slotKey : null;
+    }
+
+    function chooseVariant(slotKey, optionIdx) {
+      const meta = SLOT_REGISTRY[slotKey];
+      if (!meta) return;
+
+      selectedVariants[slotKey] = optionIdx;
+      openVariantDrawerId = null;
+
+      const oldEl = document.getElementById('bubble-' + slotKey);
+      if (oldEl) {
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = buildInteractiveBubbleHTML({
+          slotKey,
+          role: meta.role,
+          speakerLabel: meta.speakerLabel,
+          options: meta.options,
+          extraClass: meta.extraClass || ''
+        }).trim();
+        const newEl = wrapper.firstElementChild;
+        oldEl.replaceWith(newEl);
+        newEl.classList.add('bubble-updated');
+      }
+
+      playSfx('bubble');
+      speakText(meta.options[optionIdx].en, 'en-US', false);
+      scheduleSave();
+    }
+
+    function playPhrasePair(pairId, mode = 'en') {
+      const gKey = pairId + '_guide';
+      const kKey = pairId + '_kid';
+      const gMeta = SLOT_REGISTRY[gKey];
+      const kMeta = SLOT_REGISTRY[kKey];
+      if (!gMeta || !kMeta) return;
+      const gOpt = gMeta.options[getVariantIndex(gKey, gMeta.options.length)];
+      const kOpt = kMeta.options[getVariantIndex(kKey, kMeta.options.length)];
+      playSfx('click');
+      if (mode === 'bilingual') {
+        speakQueue([
+          { text: gOpt.pt, lang: 'pt-BR' },
+          { text: gOpt.en, lang: 'en-US' },
+          { text: kOpt.pt, lang: 'pt-BR' },
+          { text: kOpt.en, lang: 'en-US' }
+        ]);
+      } else {
+        playDialogueSequence([gOpt.en, kOpt.en], mode === 'slow');
+      }
+    }
+
+    function playFullDialogue(dialogueId, mode = 'en') {
+      const dlg = DIALOGUES_DATA.find(d => d.id === dialogueId);
+      if (!dlg) return;
+      playSfx('click');
+      if (mode === 'bilingual') {
+        const queue = [];
+        dlg.turns.forEach((t, tIdx) => {
+          const opt = t.options[getVariantIndex(`${dialogueId}_t${tIdx}`, t.options.length)];
+          queue.push({ text: opt.pt, lang: 'pt-BR' });
+          queue.push({ text: opt.en, lang: 'en-US' });
+        });
+        speakQueue(queue);
+      } else {
+        const lines = dlg.turns.map((t, tIdx) => {
+          const opt = t.options[getVariantIndex(`${dialogueId}_t${tIdx}`, t.options.length)];
+          return opt.en;
+        });
+        playDialogueSequence(lines, mode === 'slow');
+      }
+    }
+
+    /* =======================================================================
+       4. RENDERIZAÇÃO DO CONTEÚDO (VOCAB, 20 SITUAÇÕES, 4 DIÁLOGOS, HISTÓRIA)
     ======================================================================= */
     function speakVocabIndex(idx, mode) {
       const item = VOCAB_DATA[idx];
@@ -1801,24 +2408,6 @@
     }
 
     let allPhrasesExpanded = false;
-    function speakPhrasePair(gIdx, pIdx, mode) {
-      const p = PHRASE_GROUPS[gIdx].pairs[pIdx];
-      playSfx('click');
-      if (mode === 'gNormal') speakText(p.gEn, 'en-US', false);
-      else if (mode === 'gSlow') speakText(p.gEn, 'en-US', true);
-      else if (mode === 'kNormal') speakText(p.kEn, 'en-US', false);
-      else if (mode === 'kSlow') speakText(p.kEn, 'en-US', true);
-      else if (mode === 'pair') playDialogueSequence([p.gEn, p.kEn], false);
-      else if (mode === 'bilingual') {
-        speakQueue([
-          { text: p.gPt, lang: 'pt-BR' },
-          { text: p.gEn, lang: 'en-US' },
-          { text: p.kPt, lang: 'pt-BR' },
-          { text: p.kEn, lang: 'en-US' }
-        ]);
-      }
-    }
-
     function renderPhraseGroups() {
       const container = document.getElementById('phrases-container');
       container.innerHTML = PHRASE_GROUPS.map((grp, gIdx) => `
@@ -1827,49 +2416,77 @@
             <span>${grp.title}</span>
             <span id="pg-arrow-${gIdx}" class="no-print text-xs bg-white px-2.5 py-1 rounded-full">${gIdx === 0 ? '▲ Recolher' : '▼ Abrir'}</span>
           </button>
-          <div id="pg-body-${gIdx}" class="phrase-group-content ${gIdx === 0 ? '' : 'hidden'} p-3 sm:p-4 space-y-3">
-            ${grp.pairs.map((p, pIdx) => `
-              <div class="phrase-pair-card bg-white rounded-2xl border border-slate-200 p-3 shadow-sm space-y-2">
-                <div class="grid md:grid-cols-2 gap-3">
-                  <div class="bg-sky-50 rounded-xl p-3 border-l-4 border-sky-400">
-                    <div class="flex items-start justify-between gap-2">
-                      <div>
-                        <div class="text-[11px] font-extrabold uppercase text-sky-600">👨‍👩‍👧 Guia (Pai/Mãe)</div>
-                        <div class="font-extrabold text-slate-800 text-base">${p.gEn}</div>
-                        <div class="text-xs text-slate-600 italic">(${p.gPt})</div>
-                        <div class="text-[11px] font-mono text-purple-700 mt-1">${p.gIpa} <span class="font-sans text-emerald-700 font-bold ml-1">${p.gPh}</span></div>
-                      </div>
-                      <div class="no-print flex flex-col gap-1 shrink-0">
-                        <button type="button" onclick="speakPhrasePair(${gIdx},${pIdx},'gNormal')" class="bg-emerald-500 text-white text-xs px-2.5 py-1 rounded-full font-bold">▶️</button>
-                        <button type="button" onclick="speakPhrasePair(${gIdx},${pIdx},'gSlow')" class="bg-amber-400 text-white text-xs px-2.5 py-1 rounded-full font-bold">🐢</button>
-                      </div>
+          <div id="pg-body-${gIdx}" class="phrase-group-content ${gIdx === 0 ? '' : 'hidden'} p-3 sm:p-4 space-y-3.5">
+            ${grp.pairs.map(p => {
+              const gKey = p.id + '_guide';
+              const kKey = p.id + '_kid';
+              registerSlot(gKey, { role: 'guide', speakerLabel: '👨‍👩‍👧 Guia (Pai/Mãe)', options: p.guide });
+              registerSlot(kKey, { role: 'kid', speakerLabel: '🧒 Pequeno (Criança)', options: p.kid });
+
+              return `
+                <div class="phrase-pair-card bg-white rounded-2xl border border-slate-200 p-3 sm:p-3.5 shadow-sm space-y-2.5">
+                  <div class="flex items-center justify-between flex-wrap gap-2">
+                    <span class="text-xs font-extrabold text-teal-800 bg-teal-100/80 px-2.5 py-1 rounded-full">${p.topic}</span>
+                    <div class="no-print flex flex-wrap items-center gap-1.5">
+                      <button type="button" onclick="playPhrasePair('${p.id}', 'en')" class="text-xs font-extrabold text-indigo-700 hover:text-indigo-900 bg-indigo-50 hover:bg-indigo-100 px-3 py-1 rounded-full transition">
+                        🎭 Ouvir Par (EN)
+                      </button>
+                      <button type="button" onclick="playPhrasePair('${p.id}', 'slow')" title="Ouvir par devagar" class="text-xs font-extrabold text-amber-800 bg-amber-100 hover:bg-amber-200 px-2 py-1 rounded-full transition">
+                        🐢
+                      </button>
+                      <button type="button" onclick="playPhrasePair('${p.id}', 'bilingual')" class="text-xs font-extrabold text-cyan-800 hover:text-cyan-950 bg-cyan-50 hover:bg-cyan-100 px-3 py-1 rounded-full transition">
+                        🇧🇷+🇺🇸 Com Tradução
+                      </button>
                     </div>
                   </div>
-                  <div class="bg-emerald-50 rounded-xl p-3 border-l-4 border-emerald-400">
-                    <div class="flex items-start justify-between gap-2">
-                      <div>
-                        <div class="text-[11px] font-extrabold uppercase text-emerald-700">🧒 Pequeno (Criança)</div>
-                        <div class="font-extrabold text-slate-800 text-base">${p.kEn}</div>
-                        <div class="text-xs text-slate-600 italic">(${p.kPt})</div>
-                        <div class="text-[11px] font-mono text-purple-700 mt-1">${p.kIpa} <span class="font-sans text-emerald-700 font-bold ml-1">${p.kPh}</span></div>
-                      </div>
-                      <div class="no-print flex flex-col gap-1 shrink-0">
-                        <button type="button" onclick="speakPhrasePair(${gIdx},${pIdx},'kNormal')" class="bg-emerald-500 text-white text-xs px-2.5 py-1 rounded-full font-bold">▶️</button>
-                        <button type="button" onclick="speakPhrasePair(${gIdx},${pIdx},'kSlow')" class="bg-amber-400 text-white text-xs px-2.5 py-1 rounded-full font-bold">🐢</button>
-                      </div>
-                    </div>
+                  <div class="grid md:grid-cols-2 gap-3 items-start">
+                    ${buildInteractiveBubbleHTML({ slotKey: gKey, role: 'guide', speakerLabel: '👨‍👩‍👧 Guia (Pai/Mãe)', options: p.guide })}
+                    ${buildInteractiveBubbleHTML({ slotKey: kKey, role: 'kid', speakerLabel: '🧒 Pequeno (Criança)', options: p.kid })}
                   </div>
                 </div>
-                <div class="no-print flex flex-wrap justify-end gap-2">
-                  <button type="button" onclick="speakPhrasePair(${gIdx},${pIdx},'pair')" class="text-xs font-extrabold text-indigo-600 hover:text-indigo-800 bg-indigo-50 px-3 py-1 rounded-full">
-                    🎭 Ouvir Par (EN)
-                  </button>
-                  <button type="button" onclick="speakPhrasePair(${gIdx},${pIdx},'bilingual')" class="text-xs font-extrabold text-cyan-700 hover:text-cyan-900 bg-cyan-50 px-3 py-1 rounded-full">
-                    🇧🇷+🇺🇸 Com Tradução
-                  </button>
-                </div>
-              </div>
-            `).join('')}
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderDialogues() {
+      const container = document.getElementById('dialogues-container');
+      container.innerHTML = DIALOGUES_DATA.map(dlg => `
+        <div class="dialogue-card ${dlg.themeBg} border-2 ${dlg.themeBorder} rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h3 class="text-lg sm:text-xl font-bold ${dlg.titleColor} m-0">${dlg.title}</h3>
+            <div class="no-print flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="playFullDialogue('${dlg.id}', 'en')" class="${dlg.btnBg} text-white text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow-sm active:scale-95 transition">
+                🎬 Ouvir em Inglês
+              </button>
+              <button type="button" onclick="playFullDialogue('${dlg.id}', 'slow')" title="Ouvir diálogo devagar" class="bg-amber-400 hover:bg-amber-500 text-white text-xs font-extrabold px-2.5 py-1.5 rounded-full shadow-sm active:scale-95 transition">
+                🐢
+              </button>
+              <button type="button" onclick="playFullDialogue('${dlg.id}', 'bilingual')" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-extrabold px-3 py-1.5 rounded-full shadow-sm active:scale-95 transition">
+                🇧🇷+🇺🇸 Com Tradução
+              </button>
+            </div>
+          </div>
+          <div class="space-y-3">
+            ${dlg.turns.map((turn, tIdx) => {
+              const slotKey = `${dlg.id}_t${tIdx}`;
+              const indent = turn.role === 'kid' ? 'ml-3 sm:ml-8' : '';
+              registerSlot(slotKey, {
+                role: turn.role,
+                speakerLabel: turn.speaker,
+                options: turn.options,
+                extraClass: indent
+              });
+              return buildInteractiveBubbleHTML({
+                slotKey,
+                role: turn.role,
+                speakerLabel: turn.speaker,
+                options: turn.options,
+                extraClass: indent
+              });
+            }).join('')}
           </div>
         </div>
       `).join('');
@@ -1898,7 +2515,7 @@
       });
       document.getElementById('toggle-phrases-btn').textContent = allPhrasesExpanded
         ? '📁 Recolher Blocos'
-        : '📂 Abrir Todas as 20 Frases';
+        : '📂 Abrir Todas as 20 Situações';
     }
 
     function speakStoryPage(idx, mode) {
@@ -1976,7 +2593,7 @@
     }
 
     /* =======================================================================
-       4. GINCANAS INTERATIVAS SUPER CRIATIVAS
+       5. GINCANAS INTERATIVAS (REVISÃO COMPLETA DO QUE FOI ESTUDADO)
     ======================================================================= */
     // --- GINCANA 1A: LIGA-FIGURAS ---
     let matchRound = 0;
@@ -2174,37 +2791,47 @@
       }
     }
 
-    // --- GINCANA 2B: DESAFIO PAI & FILHO ---
+    // --- GINCANA 2B: DESAFIO PAI & FILHO (8 DESAFIOS INCLUINDO ÁGUA, SABOR E ECONOMIA) ---
     const PHRASE_QUIZZES = [
-      { qEn: 'Brush your teeth!', qPt: 'Escove seus dentes!', opts: [
-        { en: 'I will brush my teeth!', pt: 'Vou escovar meus dentes!', ok: true },
-        { en: 'I need a towel.', pt: 'Preciso de uma toalha.', ok: false },
-        { en: 'Bye bye, poop!', pt: 'Tchau tchau, cocô!', ok: false }
+      { qEn: 'How is the water today?', qPt: 'Como está a água hoje?', opts: [
+        { en: 'The water is warm and nice!', pt: 'A água está morninha e gostosa!', ok: true },
+        { en: 'I need a towel, please!', pt: 'Preciso de uma toalha, por favor!', ok: false },
+        { en: 'Bye-bye, poop!', pt: 'Tchau tchau, cocô!', ok: false }
       ]},
-      { qEn: 'Rinse your mouth.', qPt: 'Enxágue sua boca.', opts: [
-        { en: 'Here is the soap.', pt: 'Aqui está o sabonete.', ok: false },
-        { en: 'Swish, swish, spit!', pt: 'Bochecha, bochecha, cospe!', ok: true },
-        { en: 'I look nice!', pt: 'Estou bonito!', ok: false }
-      ]},
-      { qEn: 'Dry your face.', qPt: 'Seque seu rosto.', opts: [
-        { en: 'I need a towel.', pt: 'Preciso de uma toalha.', ok: true },
+      { qEn: 'Which toothpaste flavor do you want?', qPt: 'Qual sabor de pasta de dente você quer?', opts: [
+        { en: 'I want the strawberry toothpaste!', pt: 'Eu quero a pasta de morango!', ok: true },
         { en: 'Water is running!', pt: 'A água está correndo!', ok: false },
-        { en: 'Just a little bit!', pt: 'Só um pouquinho!', ok: false }
+        { en: 'I look super nice!', pt: 'Estou super bonito!', ok: false }
       ]},
-      { qEn: 'Turn off the tap.', qPt: 'Feche a torneira.', opts: [
-        { en: 'Help me, please.', pt: 'Me ajude, por favor.', ok: false },
+      { qEn: 'Brush your teeth well!', qPt: 'Escove bem os seus dentes!', opts: [
+        { en: 'I will brush my teeth super well!', pt: 'Vou escovar meus dentes super bem!', ok: true },
+        { en: 'Here is the soap!', pt: 'Aqui está o sabonete!', ok: false },
+        { en: 'My towel is hanging nicely!', pt: 'Minha toalha está pendurada!', ok: false }
+      ]},
+      { qEn: 'Now rinse your mouth with water.', qPt: 'Agora enxágue a boca com água.', opts: [
+        { en: 'The soap is super slippery!', pt: 'O sabonete está escorregadio!', ok: false },
+        { en: 'Swish, swish, spit!', pt: 'Bochecha, bochecha, cospe!', ok: true },
+        { en: 'Thank you, Mommy!', pt: 'Obrigado, mamãe!', ok: false }
+      ]},
+      { qEn: 'Dry your face and hands!', qPt: 'Seque o rosto e as mãos!', opts: [
+        { en: 'I need a towel, please!', pt: 'Preciso de uma toalha, por favor!', ok: true },
+        { en: 'Just a little bit!', pt: 'Só um pouquinho!', ok: false },
+        { en: 'I spit it right in the sink!', pt: 'Cuspi bem na pia!', ok: false }
+      ]},
+      { qEn: 'Turn off the tap while you scrub!', qPt: 'Feche a torneira enquanto esfrega!', opts: [
+        { en: 'Help me, please!', pt: 'Me ajude, por favor!', ok: false },
         { en: "Let's save water!", pt: 'Vamos economizar água!', ok: true },
-        { en: 'I have my toothbrush.', pt: 'Eu tenho minha escova.', ok: false }
+        { en: 'I have my toothbrush!', pt: 'Estou com minha escova!', ok: false }
       ]},
-      { qEn: 'Wash your hands.', qPt: 'Lave suas mãos.', opts: [
+      { qEn: 'Wash your hands really well!', qPt: 'Lave suas mãos bem lavadinhas!', opts: [
         { en: 'Scrub, scrub, scrub!', pt: 'Esfrega, esfrega, esfrega!', ok: true },
-        { en: 'Thank you, Mommy!', pt: 'Obrigado, mamãe!', ok: false },
-        { en: 'I spit it in the sink.', pt: 'Eu cuspi na pia.', ok: false }
+        { en: 'I closed the toothpaste cap!', pt: 'Fechei a tampa da pasta!', ok: false },
+        { en: 'I spit it right in the sink!', pt: 'Eu cuspi bem na pia!', ok: false }
       ]},
       { qEn: 'Look in the mirror!', qPt: 'Olhe no espelho!', opts: [
-        { en: "No, I don't.", pt: 'Não, não preciso.', ok: false },
-        { en: 'I am clean and shiny!', pt: 'Estou limpo e brilhante!', ok: true },
-        { en: 'Okay, I put it in the cup.', pt: 'Coloquei no copo.', ok: false }
+        { en: "No, I don't need to.", pt: 'Não, não preciso.', ok: false },
+        { en: 'I am clean and shiny!', pt: 'Estou limpo(a) e brilhante!', ok: true },
+        { en: 'Okay, I put it in the cup!', pt: 'Ok, coloquei no copo!', ok: false }
       ]}
     ];
     let pqIndex = 0;
@@ -2263,8 +2890,13 @@
       renderPhraseQuiz();
     }
 
-    // --- GINCANA 3A: TEATRO NO BANHEIRO ---
-    const roleplayState = { guide: 'Daddy', mission: 'teeth', twist: 'bubbles' };
+    // --- GINCANA 3A: TEATRO NO BANHEIRO (GUIA + ÁGUA + MISSÃO + SURPRESA) ---
+    const roleplayState = { guide: 'Daddy', water: 'warm', mission: 'teeth', twist: 'bubbles' };
+    const RP_WATER = {
+      warm: { en: 'The water is warm and nice!', pt: 'A água está morninha e gostosa!' },
+      cold: { en: 'Brrr! The water is cold today!', pt: 'Brrr! A água está fria hoje!' },
+      refreshing: { en: 'Splash! The water is so refreshing!', pt: 'Tchibum! A água está tão refrescante!' }
+    };
     const RP_MISSIONS = {
       teeth: { gEn: 'Go brush your teeth!', gPt: 'Vá escovar seus dentes!', kEn: 'Okay! I have my toothbrush and toothpaste!', kPt: 'Ok! Estou com minha escova e pasta!' },
       face:  { gEn: "Let's wash your face with soap!", gPt: 'Vamos lavar seu rosto com sabonete!', kEn: 'Yay! And dry with the fluffy towel!', kPt: 'Eba! E secar com a toalha fofinha!' },
@@ -2289,8 +2921,21 @@
       renderRoleplayPreview();
     }
 
+    function randomizeRoleplay() {
+      playSfx('pop');
+      const waters = Object.keys(RP_WATER);
+      const missions = Object.keys(RP_MISSIONS);
+      const twists = Object.keys(RP_TWISTS);
+      roleplayState.water = waters[Math.floor(Math.random() * waters.length)];
+      roleplayState.mission = missions[Math.floor(Math.random() * missions.length)];
+      roleplayState.twist = twists[Math.floor(Math.random() * twists.length)];
+      renderRoleplayPreview();
+      playCustomRoleplay(false);
+    }
+
     function getRoleplayLines() {
       const childName = (document.getElementById('student-name-input').value || 'superhero').trim();
+      const w = RP_WATER[roleplayState.water];
       const m = RP_MISSIONS[roleplayState.mission];
       const t = RP_TWISTS[roleplayState.twist];
       return {
@@ -2298,8 +2943,8 @@
         guidePt: roleplayState.guide === 'Daddy' ? '👨 Papai' : '👩 Mamãe',
         l1En: `Okay, ${childName}! ${m.gEn}`,
         l1Pt: `Ok, ${childName}! ${m.gPt}`,
-        l2En: `${m.kEn}`,
-        l2Pt: `${m.kPt}`,
+        l2En: `${m.kEn} ${w.en}`,
+        l2Pt: `${m.kPt} ${w.pt}`,
         l3En: `${t.en}`,
         l3Pt: `${t.pt}`,
         l4En: 'You smell so good!',
@@ -2489,7 +3134,7 @@
     }
 
     /* =======================================================================
-       5. UPLOAD DE IMAGEM DA HISTÓRIA (COM COMPRESSÃO PARA LOCALSTORAGE)
+       6. UPLOAD DE IMAGEM DA HISTÓRIA (COM COMPRESSÃO PARA LOCALSTORAGE)
     ======================================================================= */
     function handleStoryImageUpload(event) {
       const file = event.target.files && event.target.files[0];
@@ -2551,7 +3196,7 @@
     }
 
     /* =======================================================================
-       6. SISTEMA COMPLETO DE LOUSA MÁGICA (3 CAMADAS + TRAVA MOBILE + DOCK)
+       7. SISTEMA COMPLETO DE LOUSA MÁGICA (3 CAMADAS + TRAVA MOBILE + DOCK)
     ======================================================================= */
     function mountAllBoards() {
       BOARD_CONFIGS.forEach(cfg => {
@@ -3063,7 +3708,7 @@
     }
 
     /* =======================================================================
-       7. SALVAMENTO AUTOMÁTICO (LOCALSTORAGE) + MODAL APAGAR TUDO
+       8. SALVAMENTO AUTOMÁTICO (LOCALSTORAGE) + MODAL APAGAR TUDO
     ======================================================================= */
     let saveTimer = null;
     function scheduleSave() {
@@ -3077,6 +3722,7 @@
         stars: Array.from(earnedStarsSet),
         globalSlowMode,
         sfxEnabled,
+        selectedVariants,
         storyImageDataUrl,
         storyImageCaption: document.getElementById('story-image-caption').value || '',
         boards: {}
@@ -3121,13 +3767,32 @@
         if (data.studentName) {
           document.getElementById('student-name-input').value = data.studentName;
           document.getElementById('cert-student-name').textContent = data.studentName;
+          renderRoleplayPreview();
         }
         if (Array.isArray(data.stars)) {
           earnedStarsSet = new Set(data.stars);
           updateStarUI();
         }
-        if (typeof data.globalSlowMode === 'boolean' && data.globalSlowMode) toggleGlobalSpeed();
-        if (typeof data.sfxEnabled === 'boolean' && !data.sfxEnabled) toggleSfx();
+        if (typeof data.globalSlowMode === 'boolean' && data.globalSlowMode !== globalSlowMode) {
+          globalSlowMode = data.globalSlowMode;
+          const speedBtn = document.getElementById('speed-toggle-btn');
+          speedBtn.textContent = globalSlowMode ? '🐢 Bem Devagar' : '🐰 Normal';
+          speedBtn.className = globalSlowMode
+            ? 'bg-orange-100 hover:bg-orange-200 text-orange-800 font-extrabold text-xs px-3 py-1.5 rounded-lg transition'
+            : 'bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-extrabold text-xs px-3 py-1.5 rounded-lg transition';
+        }
+        if (typeof data.sfxEnabled === 'boolean' && data.sfxEnabled !== sfxEnabled) {
+          sfxEnabled = data.sfxEnabled;
+          const sfxBtn = document.getElementById('sfx-toggle-btn');
+          sfxBtn.textContent = sfxEnabled ? '🎵 Efeitos: ON' : '🔇 Efeitos: OFF';
+        }
+
+        // Restaura todas as escolhas de perguntas e respostas nos balões dinâmicos
+        if (data.selectedVariants && typeof data.selectedVariants === 'object') {
+          selectedVariants = data.selectedVariants;
+          renderPhraseGroups();
+          renderDialogues();
+        }
 
         storyImageDataUrl = data.storyImageDataUrl || '';
         storyImageCaption = data.storyImageCaption || '';
@@ -3195,6 +3860,10 @@
       try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
       earnedStarsSet.clear();
       updateStarUI();
+      selectedVariants = {};
+      openVariantDrawerId = null;
+      renderPhraseGroups();
+      renderDialogues();
       document.getElementById('student-name-input').value = '';
       document.getElementById('cert-student-name').textContent = 'Super Herói(na)';
       resetOnlyBoards();
@@ -3202,13 +3871,14 @@
     }
 
     /* =======================================================================
-       8. EXPORTAÇÃO FIEL PARA PDF (@media print)
+       9. EXPORTAÇÃO FIEL PARA PDF (@media print)
     ======================================================================= */
     function exportToPDF() {
       playSfx('pop');
       unlockScreen();
       toggleFloatingDock(false);
       deselectAllTiles();
+      closeOpenVariantDrawer();
 
       const name = document.getElementById('student-name-input').value.trim() || '_______________________';
       document.getElementById('print-student-name').textContent = name;
@@ -3233,16 +3903,17 @@
     }
 
     /* =======================================================================
-       9. INICIALIZAÇÃO
+       10. INICIALIZAÇÃO GERAL DA AULA 2
     ======================================================================= */
     document.addEventListener('DOMContentLoaded', () => {
       renderVocabCards();
       renderPhraseGroups();
+      renderDialogues();
       renderStoryPages();
       mountAllBoards();
       initFloatingDockUI();
 
-      // Inicializa todas as gincanas
+      // Inicializa todas as gincanas de revisão
       initMatchGame(false);
       nextBubbleQuiz();
       resetRoutineGame();
@@ -3273,6 +3944,19 @@
       });
       document.getElementById('voice-pt-select').addEventListener('change', e => {
         selectedPtVoiceURI = e.target.value;
+      });
+
+      // Fecha a lista da flechinha (▾) ao clicar fora ou apertar ESC
+      document.addEventListener('click', e => {
+        if (openVariantDrawerId && !e.target.closest('.variant-selector-wrap')) {
+          closeOpenVariantDrawer();
+        }
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeOpenVariantDrawer();
+          closeResetModal();
+        }
       });
 
       loadAllFromStorage();
